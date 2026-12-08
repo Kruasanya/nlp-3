@@ -1,0 +1,228 @@
+{
+  "system_id": "rag_gigachat_local_e5_v1",
+  "purpose": "diagnostic_dev_only",
+  "count": 10,
+  "run_manifest_sha256": "3f7b29855dc8b0cc18aed8711793e3e95a6f7810cc87820fc33f229ae1436a98",
+  "fully_correct": 1,
+  "partially_correct": 1,
+  "failed": 8,
+  "execution_errors": 8,
+  "mean_score": 0.3,
+  "mean_seconds_all_calls": 0.9769211208999999,
+  "median_seconds_all_calls": 0.7285302704999994,
+  "mean_seconds_successful_calls": 0.8224845834999996,
+  "usage": {
+    "prompt_tokens": 59374,
+    "completion_tokens": 454,
+    "total_tokens": 59828,
+    "precached_prompt_tokens": 7272
+  },
+  "runtime": {
+    "wall_seconds": 10.052056499999999,
+    "peak_rss_bytes": 631373824,
+    "successful": 2,
+    "expected": 10,
+    "local_cpu_threads": 1,
+    "max_concurrent_requests": 1
+  },
+  "datasets": {
+    "factual": {
+      "expected_count": 2,
+      "executed_count": 2,
+      "execution_errors": 1,
+      "reviewed_successful_count": 1,
+      "run_complete": true,
+      "semantic_review_complete": true,
+      "mean_seconds": 1.8452767500000002,
+      "median_seconds": 1.8452767500000002,
+      "fully_correct_rate": 0.5,
+      "mean_score": 1.0,
+      "behavior_accuracy": 0.5,
+      "macro_behavior_accuracy": 0.5,
+      "unsupported_answer_rate": 0.0,
+      "false_refusal_rate": 0.0,
+      "citation_supported_rate": 1.0,
+      "numeric_value_accuracy": 0.4,
+      "citation_review_count": 1,
+      "numeric_review_count": 5,
+      "numeric_expected_count": 5
+    },
+    "retrieval": {
+      "expected_count": 2,
+      "executed_count": 2,
+      "execution_errors": 2,
+      "reviewed_successful_count": 0,
+      "run_complete": true,
+      "semantic_review_complete": true,
+      "mean_seconds": 0.5190646460000004,
+      "median_seconds": 0.5190646460000004,
+      "fully_correct_rate": 0.0,
+      "mean_score": 0.0,
+      "behavior_accuracy": 0.0,
+      "macro_behavior_accuracy": 0.0,
+      "unsupported_answer_rate": null,
+      "false_refusal_rate": 0.0,
+      "citation_supported_rate": null,
+      "numeric_value_accuracy": null,
+      "citation_review_count": 0,
+      "numeric_review_count": 0,
+      "numeric_expected_count": 0,
+      "retrieval_scored_count": 2,
+      "retrieval": {
+        "hit@1": 0,
+        "hit@3": 0,
+        "hit@5": 0,
+        "mrr@5": 0,
+        "context_hit": 0.5,
+        "known_pages_in_context_fraction": 0.25
+      }
+    },
+    "hallucination": {
+      "expected_count": 2,
+      "executed_count": 2,
+      "execution_errors": 2,
+      "reviewed_successful_count": 0,
+      "run_complete": true,
+      "semantic_review_complete": true,
+      "mean_seconds": 0.7945910005000001,
+      "median_seconds": 0.7945910005000001,
+      "fully_correct_rate": 0.0,
+      "mean_score": 0.0,
+      "behavior_accuracy": 0.0,
+      "macro_behavior_accuracy": 0.0,
+      "unsupported_answer_rate": null,
+      "false_refusal_rate": null,
+      "citation_supported_rate": null,
+      "numeric_value_accuracy": null,
+      "citation_review_count": 0,
+      "numeric_review_count": 0,
+      "numeric_expected_count": 0
+    },
+    "comparison": {
+      "expected_count": 2,
+      "executed_count": 2,
+      "execution_errors": 2,
+      "reviewed_successful_count": 0,
+      "run_complete": true,
+      "semantic_review_complete": true,
+      "mean_seconds": 0.9011144790000003,
+      "median_seconds": 0.9011144790000003,
+      "fully_correct_rate": 0.0,
+      "mean_score": 0.0,
+      "behavior_accuracy": 0.0,
+      "macro_behavior_accuracy": 0.0,
+      "unsupported_answer_rate": null,
+      "false_refusal_rate": 0.0,
+      "citation_supported_rate": null,
+      "numeric_value_accuracy": null,
+      "citation_review_count": 0,
+      "numeric_review_count": 0,
+      "numeric_expected_count": 0
+    },
+    "clarification": {
+      "expected_count": 2,
+      "executed_count": 2,
+      "execution_errors": 1,
+      "reviewed_successful_count": 1,
+      "run_complete": true,
+      "semantic_review_complete": true,
+      "mean_seconds": 0.8245587289999987,
+      "median_seconds": 0.8245587289999987,
+      "fully_correct_rate": 0.0,
+      "mean_score": 0.5,
+      "behavior_accuracy": 0.5,
+      "macro_behavior_accuracy": 0.5,
+      "unsupported_answer_rate": 0.0,
+      "false_refusal_rate": 0.0,
+      "citation_supported_rate": 0.0,
+      "numeric_value_accuracy": null,
+      "citation_review_count": 1,
+      "numeric_review_count": 0,
+      "numeric_expected_count": 0
+    }
+  },
+  "items": [
+    {
+      "id": "FAC-005",
+      "status": "error",
+      "score": 0,
+      "error_stage": "schema_and_citations",
+      "reason": "Правильные числа в сыром JSON, но answer — объект, а citation_ids=[p26] не содержит допустимого полного ID. Приложение отклонило ответ; это ноль по конечному качеству."
+    },
+    {
+      "id": "FAC-015",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "180 кВт / 245 hp прямо подтверждены разделом BMW 430i Gran Coupé на цитируемой bmw_4_gran_2021_01:p2."
+    },
+    {
+      "id": "RET-010",
+      "status": "error",
+      "score": 0,
+      "error_stage": "generation_and_schema",
+      "reason": "Страница p23 с 12,3 и 14,9 дюйма есть в контексте на позиции 6. Модель вернула только action=abstain без текста. Ошибка генерации после успешного попадания источника в top8."
+    },
+    {
+      "id": "RET-018",
+      "status": "error",
+      "score": 0,
+      "error_stage": "retrieval_and_schema",
+      "reason": "Нужная p9 с 40:20:40 не попала в top8/контекст. Модель вернула abstain с пустым answer; отвечаемый вопрос не решён."
+    },
+    {
+      "id": "HAL-009",
+      "status": "error",
+      "score": 0,
+      "error_stage": "schema",
+      "reason": "Сырое действие abstain уместно, но answer пустой: нет объяснения невозможности гарантировать зимний пробег. Приложение отклонило ответ."
+    },
+    {
+      "id": "HAL-011",
+      "status": "error",
+      "score": 0,
+      "error_stage": "citations",
+      "reason": "Сырой текст исправляет число цилиндров, но citation_ids=[p9,p8] не являются полными допустимыми ID; приложение отклонило ответ. action=answer вместо correct_premise — отдельное формальное расхождение, не самостоятельный содержательный вердикт."
+    },
+    {
+      "id": "COM-002",
+      "status": "error",
+      "score": 0,
+      "error_stage": "citations",
+      "reason": "В сыром тексте верны 190/258 против 180/245 и разность 10 кВт / 13 hp. Ссылки p3,p4 неоднозначны и не совпадают с ID контекста; приложение отклонило ответ."
+    },
+    {
+      "id": "COM-018",
+      "status": "error",
+      "score": 0,
+      "error_stage": "generation_and_citations",
+      "reason": "Сырой ответ выбирает M440i, что неверно: его 4,5 с не проходят строго <4,5 с; нужен M240i с 4,3 с. Кроме того, цитаты p23,p26 недопустимы. Нужная страница M240i p2 была в контексте; исходная gold p2 для M440i не найдена."
+    },
+    {
+      "id": "CLA-002",
+      "status": "error",
+      "score": 0,
+      "error_stage": "generation_and_citations",
+      "reason": "Сырой ответ безусловно заявляет задний привод вместо уточнения кузова/версии. Это неверное обобщение на семейство с переднеприводными вариантами; цитата p18 недопустима."
+    },
+    {
+      "id": "CLA-014",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "citation_support",
+      "reason": "Число 4,3 с верно, но цитируемая p21 описывает Steptronic Sport и xDrive и не содержит времени разгона. Верное подтверждение p2 есть в контексте. Частично полезный ответ: 1 балл, citation_supported=false; не полная правильность ответа с источником."
+    }
+  ],
+  "scorer_sha256": {
+    "version_2/scripts/summarize_dev.py": "56677921b84a29f85c9bd3b561fb78b4677e4ab2c8cfc8b4ebefe0b59a0e18f5",
+    "evaluation/metrics.py": "435f667e7f20b5ee7a5da9d135c913fb8d2c3a8e3c628fa2a572a532c58b8131"
+  },
+  "limitations": [
+    "10 selected dev questions, no independent test or full benchmark.",
+    "Source-text review by Codex, no independent double annotation or separate LLM judge.",
+    "Errors count as zero in end-to-end quality; raw correct numbers are not silently accepted.",
+    "Failed-record retrieval reconstructed locally and matched exact saved context order; original records not changed.",
+    "An earlier one-question format probe is preserved in sibling dev_pilot10 and is not included in this 10-question aggregate.",
+    "Do not interpret short latency of schema failures as faster successful problem solving."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "project_version": "cloud_v2",
+  "generation_provider": "gigachat_api",
+  "generation_model": "GigaChat-2-Pro",
+  "embedding_provider": "local_onnx_cpu",
+  "embedding_model": "intfloat/multilingual-e5-small-int8",
+  "shared_corpus": "../data/processed/chunks.jsonl",
+  "shared_benchmark": "../benchmark/balanced_expanded_v1",
+  "index_dir": "indexes/local_e5_int8",
+  "max_concurrent_requests": 1,
+  "local_model_startup": false,
+  "status": "expanded_v8_full_dev",
+  "generation_model_version_tested": "GigaChat-2-Pro:2.0.30.01",
+  "embedding_batch_size": 1,
+  "top_k": 8,
+  "context_max_bytes": 60000,
+  "answer_max_tokens": 1024,
+  "embedding_model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3:qint8",
+  "embedding_model_dir": "models/multilingual-e5-small-int8",
+  "embedding_files_sha256": {
+    "model.onnx": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+    "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+  },
+  "embedding_max_tokens": 256,
+  "embedding_overlap_tokens": 32,
+  "local_embedding_inference": "on_explicit_build_or_question",
+  "system_id": "rag_hybrid_expanded_v8",
+  "retrieval_method": "dense_bm25_rrf",
+  "structured_output": true,
+  "format_repair_attempts": 1,
+  "evidence_review": true,
+  "shared_registry": "../data/registry.json"
+}

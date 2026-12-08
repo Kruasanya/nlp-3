@@ -1,0 +1,31 @@
+{
+  "purpose": "diagnostic_dev_only",
+  "ids": [
+    "FAC-005",
+    "FAC-015",
+    "RET-010",
+    "RET-018",
+    "HAL-009",
+    "HAL-011",
+    "COM-002",
+    "COM-018",
+    "CLA-002",
+    "CLA-014"
+  ],
+  "changes": [
+    "Dense candidates 5 -> 10",
+    "Context 8192 -> 24576 with conservative UTF-8 byte budget",
+    "MMR lambda 0.75 over existing embeddings for context selection only",
+    "Prompt checks each comparison candidate and ambiguity across body/version"
+  ],
+  "preliminary_offline_trial": "16384 still dropped RET-018 gold; changed to 24576 before generation",
+  "baseline_config": "configs/rag_vector.json",
+  "improved_config": "configs/rag_vector_v2.json",
+  "baseline_output": "results/vector_compare_v1",
+  "improved_output": "results/vector_compare_v2",
+  "limitations": [
+    "Combined intervention, no ablation yet",
+    "Only ten previously examined dev questions",
+    "Memory and thermal load not measured; latency will be reported"
+  ]
+}

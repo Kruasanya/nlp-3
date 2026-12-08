@@ -1,0 +1,72 @@
+{
+  "version": "bmw-qa-v2",
+  "created_on": "2026-12-08",
+  "counts": {
+    "dev": {
+      "factual": 14,
+      "retrieval": 15,
+      "hallucination": 17,
+      "comparison": 19,
+      "clarification": 16
+    },
+    "test": {
+      "factual": 10,
+      "retrieval": 10,
+      "hallucination": 10,
+      "comparison": 10,
+      "clarification": 10
+    }
+  },
+  "total": 131,
+  "original_pilot_examples": 100,
+  "new_examples": 31,
+  "test_status": "frozen_before_model_runs; not_yet_evaluated",
+  "test_source_families": [
+    "bmw_1_2024",
+    "bmw_5_2020",
+    "bmw_5_2023"
+  ],
+  "dev_lock_sha256": "3ec3f14a2f0696616bb04caa12d656283f9fbb064c0bf75e4181aef3fd7a2339",
+  "corpus_sha256": {
+    "data/registry.json": "e2466295e7c7e3cdc145626a45861803fddea35796fe04695bf0ef715de4210b",
+    "data/processed/pages.jsonl": "74f812c11e99cb603feac0a678bc6646c50f11670ee82b9e7df363e003892423",
+    "data/processed/chunks.jsonl": "6f88877af061a48783e5e7008deec69ee5d65d517163fe02e8e6fe5a9e4c27d6"
+  },
+  "pilot_sha256": {
+    "benchmark/factual.jsonl": "6815aaeb74639a0ae13548e150593c6cb5ed27fd9907a8bd325a9839617773d6",
+    "benchmark/retrieval.jsonl": "5994d9190dd80ce4bfc95ac27c2014f21f17b43bac1a29c54f79b1501942c6ea",
+    "benchmark/hallucination.jsonl": "008d5c8d18381bc451e3a5980d982e54316b2cbc33a89dcedc3309eed348477a",
+    "benchmark/comparison.jsonl": "844a8b8fc56163d79c2c2d68ff5403728aba415d89078f27399e8526e500477c",
+    "benchmark/clarification.jsonl": "f1892d1aeb873dea06a92e4b19dc9eab3d9dbef6c31f9cd1ec12ccd3a3ba68ce",
+    "benchmark/evidence.json": "2131694dcf6371f711114b7baeffbf3002f31b72e09f6879b2dfbfd5ba1a8f8c",
+    "benchmark/EVALUATION.md": "a0b26da8e12981475eeb82ef65d70763b11fc010857a992be443c59f6cc3397a"
+  },
+  "files_sha256": {
+    "dev/factual.jsonl": "fd7e187f7656623d70365898f4ea956b464a136000c0f917967e91528c532452",
+    "dev/retrieval.jsonl": "4abba10e2733c299ce0aa5b454b4a2a39e1530ea5e5cc40c21639122384ad12b",
+    "dev/hallucination.jsonl": "c908f1c5e577ed0a32945f655ec9247b6bfe90469506b1f75af9e0169fb2b444",
+    "dev/comparison.jsonl": "b78a602a0fb82aacb03487768a0958a2ecef6a583dde6bb7a607983392780deb",
+    "dev/clarification.jsonl": "99aabaf3a51c8f99bdb49b53708bab3bf23c1e1315f0bfe66229c64a1e7195c8",
+    "test/factual.jsonl": "861ef73a7e349d1975fd9be0afdc6b14f4cb9be7ae2dd1a15304de20bc7c0639",
+    "test/retrieval.jsonl": "a26935711eeef3862b33730c13df6cf1c806eff7cf02fc276fa78eb19e0afa26",
+    "test/hallucination.jsonl": "991a80bc18d3556961fb7e9beba48dcae4078aa41d7fcae44746b307a9c4fa08",
+    "test/comparison.jsonl": "9b5c18d3db27836fba713ce547ece3f0698d611630592428c8bdd473d3df4d20",
+    "test/clarification.jsonl": "c4ca27158c973dd2a4387cf8b13f5ad56958ce919dbd0e7685c4bc3c36f31412",
+    "evidence.json": "f89532a40d9f2c22c100a4d86a5053de1a670bae557319f8f88f2706f30c8e60",
+    "review.json": "4005ff40a7fd87eda58bd5a3e55653f53ce457624bca0fd0470916ba989e811f"
+  },
+  "authoring_sha256": {
+    "scripts/build_benchmark_v2.py": "a7a4c8709f67c0d6ebd9b4e8334441beb1d3ab3fe7db22d1bd0f4e2c4113a5f4",
+    "benchmark/v2_authoring/pilot_review_notes.json": "92e9368b7c60c31017e87606beaa9c628b7c1e7551aba93809e808bff492651f"
+  },
+  "review": "Codex source-text review, 13 PDF pages visually checked; not independently double-annotated",
+  "split_policy": "Related questions stay together by source publication family and shared evidence/facts; 65 previously pinned dev IDs never move to test. Explicit no-evidence cases reviewed by meaning.",
+  "limitations": [
+    "Test covers series 1 and 5, not all five series.",
+    "Ten examples per task; facts are correlated within three source families. Do not treat 50 rows as 50 independent observations.",
+    "All source documents remain available to RAG retrieval. Only questions, gold and evaluation annotations are hidden from answer generation.",
+    "Known positive relevance labels are incomplete; use Hit@k, not exhaustive Recall.",
+    "Date of source article can differ from attached PDF edition; 5 Series technical tables are printed 11/2020.",
+    "Authoring agents can inspect test gold; response-driven tuning must use dev only. No test model responses have been used."
+  ]
+}

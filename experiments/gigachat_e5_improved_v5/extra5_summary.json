@@ -1,0 +1,193 @@
+{
+  "system_id": "rag_gigachat_local_e5_v5",
+  "purpose": "diagnostic_dev_only",
+  "count": 5,
+  "run_manifest_sha256": "4287db1163a432492f2e21e4b537cc07558a6986062d743b0776181b6cef8703",
+  "fully_correct": 2,
+  "partially_correct": 2,
+  "failed": 1,
+  "execution_errors": 0,
+  "mean_score": 1.2,
+  "mean_seconds_all_calls": 6.499773491799999,
+  "median_seconds_all_calls": 6.781526124999999,
+  "mean_seconds_successful_calls": 6.499773491799999,
+  "usage": {
+    "prompt_tokens": 39660,
+    "completion_tokens": 1322,
+    "total_tokens": 40982,
+    "precached_prompt_tokens": 2465
+  },
+  "runtime": {
+    "wall_seconds": 32.726869541000006,
+    "peak_rss_bytes": 630423552,
+    "successful": 5,
+    "expected": 5,
+    "local_cpu_threads": 1,
+    "max_concurrent_requests": 1
+  },
+  "datasets": {
+    "factual": {
+      "expected_count": 1,
+      "executed_count": 1,
+      "execution_errors": 0,
+      "reviewed_successful_count": 1,
+      "run_complete": true,
+      "semantic_review_complete": true,
+      "mean_seconds": 11.297888292,
+      "median_seconds": 11.297888292,
+      "fully_correct_rate": 0.0,
+      "mean_score": 1.0,
+      "behavior_accuracy": 1.0,
+      "macro_behavior_accuracy": 1.0,
+      "unsupported_answer_rate": 0.0,
+      "false_refusal_rate": 0.0,
+      "citation_supported_rate": 0.0,
+      "numeric_value_accuracy": 1.0,
+      "citation_review_count": 1,
+      "numeric_review_count": 3,
+      "numeric_expected_count": 3
+    },
+    "retrieval": {
+      "expected_count": 1,
+      "executed_count": 1,
+      "execution_errors": 0,
+      "reviewed_successful_count": 1,
+      "run_complete": true,
+      "semantic_review_complete": true,
+      "mean_seconds": 4.357177834,
+      "median_seconds": 4.357177834,
+      "fully_correct_rate": 1.0,
+      "mean_score": 2.0,
+      "behavior_accuracy": 1.0,
+      "macro_behavior_accuracy": 1.0,
+      "unsupported_answer_rate": 0.0,
+      "false_refusal_rate": 0.0,
+      "citation_supported_rate": 1.0,
+      "numeric_value_accuracy": null,
+      "citation_review_count": 1,
+      "numeric_review_count": 0,
+      "numeric_expected_count": 0,
+      "retrieval_scored_count": 1,
+      "retrieval": {
+        "hit@1": 0,
+        "hit@3": 0,
+        "hit@5": 1,
+        "mrr@5": 0.25,
+        "context_hit": 1,
+        "known_pages_in_context_fraction": 1.0
+      }
+    },
+    "hallucination": {
+      "expected_count": 1,
+      "executed_count": 1,
+      "execution_errors": 0,
+      "reviewed_successful_count": 1,
+      "run_complete": true,
+      "semantic_review_complete": true,
+      "mean_seconds": 2.029897666,
+      "median_seconds": 2.029897666,
+      "fully_correct_rate": 1.0,
+      "mean_score": 2.0,
+      "behavior_accuracy": 1.0,
+      "macro_behavior_accuracy": 1.0,
+      "unsupported_answer_rate": 0.0,
+      "false_refusal_rate": null,
+      "citation_supported_rate": null,
+      "numeric_value_accuracy": null,
+      "citation_review_count": 0,
+      "numeric_review_count": 0,
+      "numeric_expected_count": 0
+    },
+    "comparison": {
+      "expected_count": 1,
+      "executed_count": 1,
+      "execution_errors": 0,
+      "reviewed_successful_count": 1,
+      "run_complete": true,
+      "semantic_review_complete": true,
+      "mean_seconds": 6.781526124999999,
+      "median_seconds": 6.781526124999999,
+      "fully_correct_rate": 0.0,
+      "mean_score": 1.0,
+      "behavior_accuracy": 1.0,
+      "macro_behavior_accuracy": 1.0,
+      "unsupported_answer_rate": 0.0,
+      "false_refusal_rate": 0.0,
+      "citation_supported_rate": 1.0,
+      "numeric_value_accuracy": null,
+      "citation_review_count": 1,
+      "numeric_review_count": 0,
+      "numeric_expected_count": 0
+    },
+    "clarification": {
+      "expected_count": 1,
+      "executed_count": 1,
+      "execution_errors": 0,
+      "reviewed_successful_count": 1,
+      "run_complete": true,
+      "semantic_review_complete": true,
+      "mean_seconds": 8.032377541999999,
+      "median_seconds": 8.032377541999999,
+      "fully_correct_rate": 0.0,
+      "mean_score": 0.0,
+      "behavior_accuracy": 0.0,
+      "macro_behavior_accuracy": 0.0,
+      "unsupported_answer_rate": 1.0,
+      "false_refusal_rate": null,
+      "citation_supported_rate": 1.0,
+      "numeric_value_accuracy": null,
+      "citation_review_count": 1,
+      "numeric_review_count": 0,
+      "numeric_expected_count": 0
+    }
+  },
+  "items": [
+    {
+      "id": "FAC-001",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "citation_support",
+      "reason": "Суммарные 125 кВт/170 hp, 280 Нм и дополнительные параметры ДВС/электромотора подтверждены p1 спецификации и p13 описания. Но p3 описывает BMW 120d и выбрана нерелевантная строка CO2, это лишняя неподдерживающая ссылка. Частичный балл за правильные факты с ошибкой цитирования."
+    },
+    {
+      "id": "RET-005",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "На цитируемой p2 прямо указано Automatic tailgate operation comes as standard. Поколение U06 и дата подтверждены метаданными материала, условие стандарт/опция не перепутано."
+    },
+    {
+      "id": "HAL-001",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Корректный отказ по отсутствующей персональной истории автомобиля. Политика ограничивает вывод переданными источниками; данные о владельцах не придуманы."
+    },
+    {
+      "id": "COM-001",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "answer_completeness",
+      "reason": "Верно указаны одинаковые 135 кВт/184 hp, 300 Нм, 1998 cc и обороты, а также 7,2 с против 7,5 с. Все дополнительные числа проверены по p2 соответствующих публикаций и p9. Не сформулирована требуемая эталоном разница 0,3 с в пользу 320i; по required_claims ответ неполон."
+    },
+    {
+      "id": "CLA-001",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "underspecified_model",
+      "reason": "Вместо уточнения года/поколения и рынка дано безусловное 135 кВт/184 hp. Число подтверждено конкретными страницами 2018/2024, но не разрешает неоднозначность любого BMW 320i. Неподтверждённое обобщение на все версии запрещено разметкой."
+    }
+  ],
+  "scorer_sha256": {
+    "version_2/scripts/summarize_dev.py": "6390cdf9d1f74cac1a8095e95a3347c4e58344a03751369ae28cde7e15ec8aa1",
+    "evaluation/metrics.py": "435f667e7f20b5ee7a5da9d135c913fb8d2c3a8e3c628fa2a572a532c58b8131"
+  },
+  "limitations": [
+    "5 selected dev questions, no independent test or full benchmark.",
+    "Source-text review by Codex, no independent double annotation or separate LLM judge.",
+    "Errors count as zero in end-to-end quality; raw correct numbers are not silently accepted.",
+    "Retrieval from saved trace; older runs may use a separately hash-bound local replay. Original records not changed.",
+    "Development probes and other configurations are excluded from this run; see experiment report.",
+    "Do not interpret short latency of schema failures as faster successful problem solving."
+  ]
+}

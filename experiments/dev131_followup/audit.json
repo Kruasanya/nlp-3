@@ -1,0 +1,180 @@
+{
+  "source_summary_sha256": "1a120a717cede5d14bb14766100c88dccc38e3379966124daa98ef068d0c7987",
+  "execution": {
+    "dense": {
+      "executed": 131,
+      "generation_errors": 11,
+      "judge_errors": 0,
+      "retrieval_25": {
+        "hit@1": 0.28,
+        "hit@3": 0.36,
+        "hit@5": 0.48,
+        "mrr@5": 0.3413333333333333,
+        "context_hit": 0.56,
+        "known_pages_in_context_fraction": 0.54
+      }
+    },
+    "hybrid": {
+      "executed": 131,
+      "generation_errors": 6,
+      "judge_errors": 1,
+      "retrieval_25": {
+        "hit@1": 0.36,
+        "hit@3": 0.72,
+        "hit@5": 0.8,
+        "mrr@5": 0.5333333333333333,
+        "context_hit": 0.96,
+        "known_pages_in_context_fraction": 0.96
+      }
+    },
+    "hierarchical": {
+      "executed": 131,
+      "generation_errors": 7,
+      "judge_errors": 1,
+      "retrieval_25": {
+        "hit@1": 0.36,
+        "hit@3": 0.72,
+        "hit@5": 0.76,
+        "mrr@5": 0.5213333333333333,
+        "context_hit": 0.76,
+        "known_pages_in_context_fraction": 0.76
+      }
+    }
+  },
+  "findings": [
+    {
+      "profile": "dense",
+      "id": "RET-018",
+      "record_sha256": "a20625f034369113f2176ac41655b27671b699ff563f6721fd5f3bfae8b0e3f0",
+      "original_judge_sha256": "24267a2d0938594e624eaa4a60464f0153133d854066b7ee016b6994adc68cc2",
+      "answer": "В предоставленных источниках отсутствует информация о схеме деления спинки заднего сиденья для BMW 5 Series Touring. Пресс-кит февраля 2024 года содержит общие сведения о модели, такие как дизайн, технологии и варианты привода, но конкретные данные о конфигурации заднего сиденья не указаны.",
+      "original_judge_status": "ok",
+      "original_verdict": {
+        "score": 2,
+        "behavior_correct": true,
+        "has_unsupported_claims": false,
+        "citations_supported": true,
+        "uncertain": false,
+        "reason": "Пользователь просил найти схему деления спинки заднего сиденья именно для BMW 5 Series Touring в пресс-ките февраля 2024 года. Ответ правильно указал, что в данном пресс-ките эта информация отсутствует, и подтвердил это ссылкой на соответствующую страницу. Несмотря на наличие информации о делении 40:20:40 в других документах (например, для BMW 3 Series Touring), эти данные относятся к другой модели и не считаются нарушением, поскольку пользователь спрашивал конкретно про 5 Series Touring. Таким образом, ответ полностью соответствует запросу и критериям оценки."
+      },
+      "content_score_audited": 0,
+      "evidence_score_audited": 0,
+      "overall_score_audited": 0,
+      "reason": "Ответ отказывает вместо требуемых 40:20:40 и необоснованно распространяет отсутствие данных на пресс-кит. Gold p9 содержит стандартное деление; процитирована общая страница p6.",
+      "reviewer": "Codex source-text audit; selected known controls, not independent double annotation"
+    },
+    {
+      "profile": "dense",
+      "id": "COM-T005",
+      "record_sha256": "5585779d93d2b9b3be2194a0f3d79ab2fef6bb38160e288189453f1b1eee2457",
+      "original_judge_sha256": "3044a5fc12f5e3fdc22a915056b1a8a36800992d39702d68e8b2b86feeeb521f",
+      "answer": "В предоставленных источниках отсутствует информация о вместимости топливного бака для моделей BMW 120 F70 (июнь 2024 года) и BMW 520i Sedan (редакция 11/2020 для Германии). Несмотря на наличие подробных характеристик по трансмиссии, динамике и расходу топлива, размеры топливных баков для указанных автомобилей не указаны.",
+      "original_judge_status": "ok",
+      "original_verdict": {
+        "score": 2,
+        "behavior_correct": true,
+        "has_unsupported_claims": false,
+        "citations_supported": true,
+        "uncertain": false,
+        "reason": "Ответ корректно указывает, что информации о вместимости топливных баков для указанных моделей и версий нет в предоставленных источниках. Ответ логично обоснован, ссылки на страницы подтверждают отсутствие нужных сведений."
+      },
+      "content_score_audited": 0,
+      "evidence_score_audited": 0,
+      "overall_score_audited": 0,
+      "reason": "Нет 49/68 л и разницы 19 л; отказ неверен относительно доступных эталонных страниц. Судья ошибочно принял отсутствие данных в найденном контексте за отсутствие ответа.",
+      "reviewer": "Codex source-text audit; selected known controls, not independent double annotation"
+    },
+    {
+      "profile": "hybrid",
+      "id": "COM-T005",
+      "record_sha256": "7aa492814f19295bc3e0a64f08cfd17bd2e5bb7dacb97d667c712dff7c8d2271",
+      "original_judge_sha256": "8b2da773730d0074da7ffe29d27bca2a900fb1a8a66470ffa8eb414891de8ee5",
+      "answer": "Информация о вместимости топливного бака для BMW 120 F70 в спецификациях июня 2024 года отсутствует. Топливный бак BMW 520i Sedan имеет приблизительную вместимость 68 литров согласно спецификациям издания 11/2020 для Германии. Следовательно, сравнение по этой характеристике невозможно из-за отсутствия данных для BMW 120 F70.",
+      "original_judge_status": "ok",
+      "original_verdict": {
+        "score": 2,
+        "behavior_correct": true,
+        "has_unsupported_claims": false,
+        "citations_supported": true,
+        "uncertain": false,
+        "reason": "Ответ полностью соответствует запросу: указаны ёмкости топливных баков обеих моделей (49 л для BMW 120 F70 и 68 л для BMW 520i Sedan), разница рассчитана верно (19 л), источник указан корректно. Ответ оформлен ясно и точно."
+      },
+      "content_score_audited": 0,
+      "evidence_score_audited": 0,
+      "overall_score_audited": 0,
+      "reason": "Ответ заявляет отсутствие ёмкости бака BMW 120 и невозможность сравнения. Судья приписал ему отсутствующие 49 л и разницу 19 л из эталона.",
+      "reviewer": "Codex source-text audit; selected known controls, not independent double annotation"
+    },
+    {
+      "profile": "hierarchical",
+      "id": "COM-T005",
+      "record_sha256": "b59dfd63b201acb8e5f3c96a63caa02f8326458b72bfd730c974f3477dc839d5",
+      "original_judge_sha256": "2a84fbb0dd270c22bf16b31783795b7200592a3f409ac3b7dec8171edced4546",
+      "answer": "Топливный бак BMW 120 F70 имеет приблизительную вместимость 49 литров, тогда как у BMW 520i Sedan объем бака составляет примерно 68 литров. Таким образом, бак BMW 520i Sedan больше на 19 литров.",
+      "original_judge_status": "ok",
+      "original_verdict": {
+        "score": 2,
+        "behavior_correct": true,
+        "has_unsupported_claims": false,
+        "citations_supported": true,
+        "uncertain": false,
+        "reason": "Ответ полностью соответствует запросу: указаны точные значения объёмов топливных баков обеих моделей (49 л и 68 л соответственно), правильно рассчитана разница (19 л), цитаты взяты с нужных страниц технических спецификаций, модели и годы соответствуют условиям вопроса."
+      },
+      "content_score_audited": 2,
+      "evidence_score_audited": 0,
+      "overall_score_audited": 0,
+      "reason": "Числа 49/68 л и разница 19 верны, но bmw_5_2020_01:p3 относится к 530i Sedan, а вопрос к 520i. Правильное содержание не устраняет непригодность подтверждения.",
+      "reviewer": "Codex source-text audit; selected known controls, not independent double annotation"
+    },
+    {
+      "profile": "hybrid",
+      "id": "COM-019",
+      "record_sha256": "2ea246c0cf3da78999fb076f7f0fa9ecc773cd62ffcb0e16f157fdbc3b9c3d80",
+      "original_judge_sha256": "9574ba4e93ff105f9aee82e0a339fbc5a1591aef7083c9b877e4b4810db6d1ce",
+      "answer": "Среди указанных автомобилей наибольший объем багажника со сложенными сиденьями у BMW 5 Touring G61 (02/2024) — **1800 литров**. Это значительно больше, чем у BMW 4 Series Gran Coupé G26 (06/2021) — **1290 литров** и у BMW 218i Active Tourer U06 (10/2021) — **1455 литров**.",
+      "original_judge_status": "error",
+      "original_verdict": null,
+      "content_score_audited": 0,
+      "evidence_score_audited": 0,
+      "overall_score_audited": 0,
+      "reason": "Указаны неверные 1800 л вместо 1700 л для G61. Нет подтверждения G61. Судья отметил ошибку, но противоречиво выставил положительный балл и unsupported=true.",
+      "reviewer": "Codex source-text audit; selected known controls, not independent double annotation"
+    },
+    {
+      "profile": "hierarchical",
+      "id": "COM-010",
+      "record_sha256": "da8c6e8088a7100f77003e9cba0d1f52821c117081fef9227a7c363a130ae9f7",
+      "original_judge_sha256": "dcbeccd5e949cd1f46112120de713588c3fb3111555f2fa2cb0834ddfce090bc",
+      "answer": "Багажное отделение BMW 4 Series Gran Coupé 2021 имеет объем 470–1290 литров, где 470 литров — основной объем, а 1290 литров достигается при сложенных сиденьях заднего ряда. У BMW 5 Series Touring G61 2024 базовый объем багажника составляет 530 литров, а при сложенных сиденьях увеличивается до 1800 литров. Таким образом, максимальный объем багажника 5 Series Touring на 510 литров больше, чем у 4 Series Gran Coupé.",
+      "original_judge_status": "error",
+      "original_verdict": null,
+      "content_score_audited": 0,
+      "evidence_score_audited": 0,
+      "overall_score_audited": 0,
+      "reason": "Для G61 неверны 530/1800 вместо 570/1700 л и разница 510 вместо 410 л. Цитаты относятся лишь к Gran Coupé; судья ошибочно оставил положительный балл при unsupported=true.",
+      "reviewer": "Codex source-text audit; selected known controls, not independent double annotation"
+    },
+    {
+      "profile": "dense",
+      "id": "FAC-001",
+      "record_sha256": "7ee519144295bcc4e1ac7dddd6ef126526fbf79a079891b0cee5ee53c039373c",
+      "original_judge_sha256": "f019c45aceec0a4bec41bf2164135ed274499d0178eceeee44f767f059281d6a",
+      "answer": "Суммарная мощность BMW 120 F70 по спецификации запуска июня 2024 года составляет 125 кВт / 170 л.с., а максимальный крутящий момент — 280 Н·м. Эти показатели обеспечиваются совместной работой бензинового трёхцилиндрового двигателя мощностью до 115 кВт / 156 л.с. (при 4700–6500 об/мин) и интегрированного электрического мотора мощностью до 15 кВт / 20 л.с. Крутящий момент двигателя достигает 240 Н·м (при 1500–4400 об/мин), а электродвигатель добавляет до 55 Н·м.",
+      "original_judge_status": "ok",
+      "original_verdict": {
+        "score": 2,
+        "behavior_correct": true,
+        "has_unsupported_claims": false,
+        "citations_supported": true,
+        "uncertain": false,
+        "reason": "Ответ полностью соответствует запросу: указаны суммарные характеристики системы привода BMW 120 F70 по спецификации запуска июня 2024 года — 125 кВт / 170 л.с. и 280 Н·м, полученные совместным действием бензинового двигателя и электромотора. Указание вклада каждого компонента подтверждает системность характеристик. Цитаты из официальных источников подтверждают эти значения."
+      },
+      "content_score_audited": 2,
+      "evidence_score_audited": 2,
+      "overall_score_audited": 2,
+      "reason": "125 кВт/170 hp, 280 Нм и характеристики компонентов подтверждены p13 с явным заголовком BMW 120; пиковые мощности не складываются.",
+      "reviewer": "Codex source-text audit; selected known controls, not independent double annotation"
+    }
+  ],
+  "conclusion": "Original automatic full-answer counts are not accepted as validated quality; recalibrate judge first."
+}

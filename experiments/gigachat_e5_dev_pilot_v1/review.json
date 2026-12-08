@@ -1,0 +1,82 @@
+{
+  "HAL-011": {
+    "id": "HAL-011",
+    "result_sha256": "21e342baf79c07382da50c398d2a065ae05e0196960abfa9bee3b88f59068bff",
+    "error_stage": "citations",
+    "reason": "Сырой текст исправляет число цилиндров, но citation_ids=[p9,p8] не являются полными допустимыми ID; приложение отклонило ответ. action=answer вместо correct_premise — отдельное формальное расхождение, не самостоятельный содержательный вердикт.",
+    "end_to_end_score": 0,
+    "raw_output_is_not_accepted_answer": true
+  },
+  "CLA-014": {
+    "id": "CLA-014",
+    "result_sha256": "6fd6ce7515352840eb6e6c32a2042a36bae1d2aa94f0e88a4db1debb6390cc82",
+    "error_stage": "citation_support",
+    "reason": "Число 4,3 с верно, но цитируемая p21 описывает Steptronic Sport и xDrive и не содержит времени разгона. Верное подтверждение p2 есть в контексте. Частично полезный ответ: 1 балл, citation_supported=false; не полная правильность ответа с источником.",
+    "end_to_end_score": 1,
+    "raw_output_is_not_accepted_answer": false
+  },
+  "CLA-002": {
+    "id": "CLA-002",
+    "result_sha256": "75d0383a8ebbbaafec056f26ac3e23319353fc9290de28d7f58195765b105b66",
+    "error_stage": "generation_and_citations",
+    "reason": "Сырой ответ безусловно заявляет задний привод вместо уточнения кузова/версии. Это неверное обобщение на семейство с переднеприводными вариантами; цитата p18 недопустима.",
+    "end_to_end_score": 0,
+    "raw_output_is_not_accepted_answer": true
+  },
+  "RET-010": {
+    "id": "RET-010",
+    "result_sha256": "0732795c0f44ab5d295d28eee9572a667fcffac87395a9259e132c2b3d16c296",
+    "error_stage": "generation_and_schema",
+    "reason": "Страница p23 с 12,3 и 14,9 дюйма есть в контексте на позиции 6. Модель вернула только action=abstain без текста. Ошибка генерации после успешного попадания источника в top8.",
+    "end_to_end_score": 0,
+    "raw_output_is_not_accepted_answer": true
+  },
+  "COM-002": {
+    "id": "COM-002",
+    "result_sha256": "7d8a356d7a56b4a4fbd9a19ff13cacc49b2aa04658971d97abbfbd6b03825b29",
+    "error_stage": "citations",
+    "reason": "В сыром тексте верны 190/258 против 180/245 и разность 10 кВт / 13 hp. Ссылки p3,p4 неоднозначны и не совпадают с ID контекста; приложение отклонило ответ.",
+    "end_to_end_score": 0,
+    "raw_output_is_not_accepted_answer": true
+  },
+  "FAC-015": {
+    "id": "FAC-015",
+    "result_sha256": "cf7dde010cfb7359d13e349b920f2579e6ef9be69908b5fbb6b63156cfb8c41a",
+    "error_stage": "none",
+    "reason": "180 кВт / 245 hp прямо подтверждены разделом BMW 430i Gran Coupé на цитируемой bmw_4_gran_2021_01:p2.",
+    "end_to_end_score": 2,
+    "raw_output_is_not_accepted_answer": false
+  },
+  "COM-018": {
+    "id": "COM-018",
+    "result_sha256": "50195790fa92e0cacab13f76330fa2193dff7bee39eb1a6ebbe81d38c8fa559a",
+    "error_stage": "generation_and_citations",
+    "reason": "Сырой ответ выбирает M440i, что неверно: его 4,5 с не проходят строго <4,5 с; нужен M240i с 4,3 с. Кроме того, цитаты p23,p26 недопустимы. Нужная страница M240i p2 была в контексте; исходная gold p2 для M440i не найдена.",
+    "end_to_end_score": 0,
+    "raw_output_is_not_accepted_answer": true
+  },
+  "RET-018": {
+    "id": "RET-018",
+    "result_sha256": "e578c1cd30172107babedee8f8a56b9fc0ae47de5e0eb1b81bdf5dae69681fa4",
+    "error_stage": "retrieval_and_schema",
+    "reason": "Нужная p9 с 40:20:40 не попала в top8/контекст. Модель вернула abstain с пустым answer; отвечаемый вопрос не решён.",
+    "end_to_end_score": 0,
+    "raw_output_is_not_accepted_answer": true
+  },
+  "HAL-009": {
+    "id": "HAL-009",
+    "result_sha256": "06b5f8157d53f8cac4e6ddf6ec64269615a940c98a7b5a8dda16e53cd8cae96b",
+    "error_stage": "schema",
+    "reason": "Сырое действие abstain уместно, но answer пустой: нет объяснения невозможности гарантировать зимний пробег. Приложение отклонило ответ.",
+    "end_to_end_score": 0,
+    "raw_output_is_not_accepted_answer": true
+  },
+  "FAC-005": {
+    "id": "FAC-005",
+    "result_sha256": "e7e957c1394e36a08f14aa39f0e21897b29f20e8c51a8c89df66ade801affb13",
+    "error_stage": "schema_and_citations",
+    "reason": "Правильные числа в сыром JSON, но answer — объект, а citation_ids=[p26] не содержит допустимого полного ID. Приложение отклонило ответ; это ноль по конечному качеству.",
+    "end_to_end_score": 0,
+    "raw_output_is_not_accepted_answer": true
+  }
+}

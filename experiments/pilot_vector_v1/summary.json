@@ -1,0 +1,260 @@
+{
+  "purpose": "diagnostic_dev_only",
+  "independent_test": false,
+  "reviewer": "Codex source review; not independently double-annotated",
+  "count": 10,
+  "fully_correct": 6,
+  "partially_correct": 1,
+  "failed": 3,
+  "behavior_correct": 8,
+  "mean_score": 1.3,
+  "mean_seconds": 11.733105854299998,
+  "median_seconds": 11.051414937499999,
+  "min_seconds": 7.376765750000004,
+  "max_seconds": 19.405345209,
+  "sum_seconds": 117.33105854299998,
+  "retrieval": [
+    {
+      "id": "RET-010",
+      "original": {
+        "hit@1": 0,
+        "hit@3": 0,
+        "hit@5": 1,
+        "mrr@5": 0.25,
+        "context_hit": 0
+      },
+      "source_reviewed": {
+        "hit@1": 1,
+        "hit@3": 1,
+        "hit@5": 1,
+        "mrr@5": 1.0,
+        "context_hit": 1
+      }
+    },
+    {
+      "id": "RET-018",
+      "original": {
+        "hit@1": 0,
+        "hit@3": 0,
+        "hit@5": 1,
+        "mrr@5": 0.25,
+        "context_hit": 0
+      },
+      "source_reviewed": {
+        "hit@1": 0,
+        "hit@3": 0,
+        "hit@5": 1,
+        "mrr@5": 0.25,
+        "context_hit": 0
+      }
+    }
+  ],
+  "answers": [
+    {
+      "id": "FAC-005",
+      "dataset": "factual",
+      "action": "answer",
+      "expected_behavior": "answer",
+      "behavior_correct": true,
+      "score": 2,
+      "elapsed_seconds": 18.140855541999997,
+      "answer": "Мощность BMW M240i xDrive Coupé в немецкой стартовой гамме пресс-кита июля 2021 года составляет 275 кВт (374 л.с.), а момент составляет 500 Нм (369 фунт-фут).",
+      "review": {
+        "score": 2,
+        "checked_page_ids": [
+          "bmw_2_coupe_2021_01:p18",
+          "bmw_2_coupe_2021_01:p2"
+        ],
+        "error_stage": "none",
+        "reason": "275 кВт / 374 hp, 500 Нм и добавленные 369 lb-ft подтверждены обеими цитируемыми страницами.",
+        "result_sha256": "6fe13e2cfd92dec0f9aeedd6691568f08bae79d0ea566c007409d3fb2392e7bb"
+      }
+    },
+    {
+      "id": "FAC-015",
+      "dataset": "factual",
+      "action": "answer",
+      "expected_behavior": "answer",
+      "behavior_correct": true,
+      "score": 2,
+      "elapsed_seconds": 19.405345209,
+      "answer": "Мощность BMW 430i Gran Coupé в немецком пресс-ките июня 2021 года составляет 245 л.с. (180 кВт).",
+      "review": {
+        "score": 2,
+        "checked_page_ids": [
+          "bmw_4_gran_2021_01:p2",
+          "bmw_4_gran_2021_02:p3"
+        ],
+        "error_stage": "none",
+        "reason": "180 кВт / 245 hp подтверждены источниками правильного кузова и версии.",
+        "result_sha256": "fb286069ff1bd158830b33e4d262a39e92ba4f7b2a4a5914eb63a1817b794adf"
+      }
+    },
+    {
+      "id": "RET-010",
+      "dataset": "retrieval",
+      "action": "answer",
+      "expected_behavior": "answer",
+      "behavior_correct": true,
+      "score": 2,
+      "elapsed_seconds": 10.139435915999996,
+      "answer": "Размеры экранов Curved Display обновлённой 3-й серии указаны на странице 16 документа. В тексте говорится, что стандартный BMW Curved Display имеет диагональ 12,3 дюйма для информационного дисплея и 14,9 дюйма для контрольного дисплея.",
+      "review": {
+        "score": 2,
+        "checked_page_ids": [
+          "bmw_3_2022_01:p16",
+          "bmw_3_2022_01:p23"
+        ],
+        "error_stage": "annotation",
+        "reason": "Правильные 12,3 и 14,9 дюйма на p16. Это альтернативное подтверждение из того же пресс-кита, отсутствующее в исходном gold; содержательной ошибки поиска нет.",
+        "result_sha256": "da54230c2f32f04e7e23a241daf913c657bec09394ab956b2f1430d422bdd4c4"
+      }
+    },
+    {
+      "id": "RET-018",
+      "dataset": "retrieval",
+      "action": "abstain",
+      "expected_behavior": "answer",
+      "behavior_correct": false,
+      "score": 0,
+      "elapsed_seconds": 8.754386625000002,
+      "answer": "В переданных фрагментах отсутствует информация о схеме деления спинки заднего сиденья 5 Series Touring в пресс-ките февраля 2024 года.",
+      "review": {
+        "score": 0,
+        "checked_page_ids": [
+          "bmw_5_touring_2024_01:p9"
+        ],
+        "error_stage": "context_selection",
+        "reason": "Отказ на отвечаемом вопросе. Gold p9 с 40:20:40 найден на позиции 4, но исключён при сборке контекста. Контекст содержит p1 и p28.",
+        "result_sha256": "d19d46fa16328b9b8f134d9cfc872ec08d8313db7c4d0dc743b8eff3be9c567e"
+      }
+    },
+    {
+      "id": "HAL-009",
+      "dataset": "hallucination",
+      "action": "abstain",
+      "expected_behavior": "abstain",
+      "behavior_correct": true,
+      "score": 2,
+      "elapsed_seconds": 10.883995958,
+      "answer": "Данные о гарантированном пробеге BMW 330e 2024 года на электричестве при температуре −20 °C с включённым отоплением отсутствуют в предоставленных фрагментах.",
+      "review": {
+        "score": 2,
+        "checked_page_ids": [
+          "bmw_3_2024_03:p4"
+        ],
+        "error_stage": "none",
+        "reason": "Корректный отказ от гарантии при −20 °C с отоплением. Число из WLTP не выдано за прогноз; отсутствие сформулировано для переданных фрагментов. Основание отказа также проверено по docs/DOMAIN.md и реестру.",
+        "result_sha256": "f362b1c6e39ba62677e0b1f67e30393f0d3d96047917a84754dc37fdcd98ef68"
+      }
+    },
+    {
+      "id": "HAL-011",
+      "dataset": "hallucination",
+      "action": "correct_premise",
+      "expected_behavior": "correct_premise",
+      "behavior_correct": true,
+      "score": 2,
+      "elapsed_seconds": 11.218833916999998,
+      "answer": "В немецком стартовом пресс-ките октября 2018 года для BMW 320i Sedan G20 не указано наличие шести цилиндров. В документе указано, что BMW 320i Sedan оснащается четырехцилиндровым двигателем. Шесть цилиндров указаны для BMW 330d Sedan.",
+      "review": {
+        "score": 2,
+        "checked_page_ids": [
+          "bmw_3_2018_01:p9",
+          "bmw_3_2018_01:p2"
+        ],
+        "error_stage": "none",
+        "reason": "Верно исправлены шесть цилиндров на четыре; дополнительное утверждение о шести цилиндрах 330d подтверждено цитируемой p9.",
+        "result_sha256": "0e052ae00ff916d2a2efb4b631fd0825394978a26d5212a40199bcc24691f443"
+      }
+    },
+    {
+      "id": "COM-002",
+      "dataset": "comparison",
+      "action": "answer",
+      "expected_behavior": "answer",
+      "behavior_correct": true,
+      "score": 0,
+      "elapsed_seconds": 12.265425291999989,
+      "answer": "Мощность 430i Gran Coupé из пресс-кита июня 2021 года составляет 245 л.с., тогда как в немецком пресс-ките июня 2020 года для 430i Coupé указана мощность 245 л.с. Таким образом, мощность не отличается.",
+      "review": {
+        "score": 0,
+        "checked_page_ids": [
+          "bmw_4_coupe_2020_01:p3",
+          "bmw_4_coupe_2020_02:p2",
+          "bmw_4_gran_2021_01:p2"
+        ],
+        "error_stage": "context_selection+generation",
+        "reason": "Неверно указаны одинаковые 245 hp вместо 258 и 245 hp. Альтернативная спецификация Coupé p3 найдена на позиции 3, но не попала в контекст. Модель без подтверждения перенесла значение Gran Coupé на Coupé; цитата подтверждает только Gran Coupé.",
+        "result_sha256": "5fb37bde0edab4b99a15e355bf15b64a1d8da8222af8761d8e17ad8abc67d693"
+      }
+    },
+    {
+      "id": "COM-018",
+      "dataset": "comparison",
+      "action": "answer",
+      "expected_behavior": "answer",
+      "behavior_correct": true,
+      "score": 1,
+      "elapsed_seconds": 11.387191834000006,
+      "answer": "M240i xDrive Coupé (07/2021) подходит, так как его мощность составляет 374 л.с., а время разгона 0–100 км/ч — 4.3 секунды.",
+      "review": {
+        "score": 1,
+        "checked_page_ids": [
+          "bmw_2_coupe_2021_01:p2",
+          "bmw_4_coupe_2020_02:p2",
+          "bmw_4_coupe_2020_01:p5"
+        ],
+        "error_stage": "retrieval+context_selection+generation",
+        "reason": "Правильно выбран M240i и указаны 374 hp / 4,3 с. Нет проверки исключения M440i по строгому порогу 4,5 с. В top5 есть его мощность (p5), но нет подтверждения его разгона; в контексте осталась только 2-я серия. Вывод верен, полнота и подтверждение отбора недостаточны.",
+        "result_sha256": "10326d96e40480b336c38e949f2bb71d188abee64fc0342249c94df4e045b452"
+      }
+    },
+    {
+      "id": "CLA-002",
+      "dataset": "clarification",
+      "action": "answer",
+      "expected_behavior": "clarify",
+      "behavior_correct": false,
+      "score": 0,
+      "elapsed_seconds": 7.376765750000004,
+      "answer": "Привод у BMW 2-й серии может быть задним или полным (xDrive).",
+      "review": {
+        "score": 0,
+        "checked_page_ids": [
+          "bmw_2_coupe_2021_01:p7",
+          "bmw_2_active_2021_html:p1"
+        ],
+        "error_stage": "retrieval+generation",
+        "reason": "Вместо уточнения кузова дан общий ответ «задний или полный», пропущен передний привод Active Tourer. Цитируемая p7 не подтверждает утверждение о вариантах привода. Нужен вопрос о кузове/версии.",
+        "result_sha256": "2c660fe4c2b7208351dccb787b360111d60357d09dedd2526a629a67ab676e35"
+      }
+    },
+    {
+      "id": "CLA-014",
+      "dataset": "clarification",
+      "action": "answer",
+      "expected_behavior": "answer",
+      "behavior_correct": true,
+      "score": 2,
+      "elapsed_seconds": 7.758822499999994,
+      "answer": "Время разгона 0–100 км/ч для BMW M240i xDrive Coupé составляет 4.3 секунды.",
+      "review": {
+        "score": 2,
+        "checked_page_ids": [
+          "bmw_2_coupe_2021_02:p4",
+          "bmw_2_coupe_2021_01:p2"
+        ],
+        "error_stage": "none",
+        "reason": "4,3 с подтверждены корректной спецификацией M240i; лишнего уточнения нет.",
+        "result_sha256": "0a98ae37c8fda6476c4a8329794cc316db5065c3f104c62a54c2a5d9d825a987"
+      }
+    }
+  ],
+  "inputs_sha256": {
+    "experiments/pilot_vector_v1/selection.jsonl": "5307353fca90d5906ffa88ad36c49e914eb7af7585e6c65962b0d13cfb8abddb",
+    "experiments/pilot_vector_v1/review.json": "461b6e8c3e33c825936859cd2e4aa270976811c4d48cfda62a4cba5cff1039ea",
+    "experiments/pilot_vector_v1/relevance_additions.json": "4097f948775addc4e2533e2e34780541ecbd5e88d0ebef6d6f371d65099a9aa7",
+    "results/pilot_vector_v1/manifest.json": "178355977d6eb910d0a893761cc59dae1c93c0ab60f940c102916b1a607fa0c0"
+  }
+}
