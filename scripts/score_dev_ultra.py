@@ -14,11 +14,11 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT),str(ROOT/'version_2'),str(ROOT/'scripts')]
 from evaluation.runner import load_rows,save,sha
+from evaluation.metrics import retrieval_metrics
 from gigachat_qa.client import ApiError,Client
 from gigachat_qa.runtime import exclusive_run
-from gigachat_qa.retrieval import tokens,query_terms
-from compare_judges import parse_response,JudgeContractError,ModelVersionChanged,PROMPT as FULL_PROMPT
-from check_three_rag import atomic_text,timestamp
+from compact_judge_input import terms as lexical_terms
+from compare_judges import parse_response,JudgeContractError,ModelVersionChanged,PROMPT as FULL_PROMPT,atomic_text,timestamp
 from build_dev_review import SOURCES
 
 MODEL='GigaChat-3-Ultra'
@@ -28,7 +28,7 @@ PROMPT='''Оцени реальный ответ answer_catalog.A0 на question
 Для closed_book отсутствие ссылок не штрафуется, evidence_score=null. Для RAG: evidence_score 2 полное подтверждение утверждений выбранными цитатами, 1 неполное выделение/область редакции, 0 другая модель или существенная часть не подтверждена. Проверяй цитаты только по selected_source_ids; gold служат для проверки содержания, но не заменяют выбранные ссылки. Верный простой отказ/уточнение без фактов и ссылок не требует оценки цитат: null.
 Контекст сокращён механически, gold неполны. Если его не хватает для проверки, uncertain=true. Не считай, что пропущенных фрагментов нет в документе. Не используй внешние знания.
 Верни только JSON: {"content_score":0,"evidence_score":null,"uncertain":false,"reason":"краткое объяснение по-русски","answer_ids":["A0"],"source_ids":[]}.
-В source_ids выбирай реальные E-ID каталога; для отказа допустим []. Не копируй цитаты и не выдумывай ID.'''
+В source_ids указывай ключи E-ID каталога или точные page_id его выдержек; для отказа допустим []. Не копируй цитаты и не выдумывай ID.'''
 
 
 class ContextBudgetError(ValueError):pass
@@ -44,14 +44,14 @@ def snippet(text,question,reference,byte_limit):
     """Keep whole original lines and neighbours, with an explicit omission flag."""
     lines=[line.strip() for line in text.splitlines() if line.strip()]
     if len('\n'.join(lines).encode())<=byte_limit:return '\n'.join(lines),False
-    terms=set(query_terms(question))
+    terms=lexical_terms(question)
     for pattern,extra in [(r'заряд','charging charge three phase ac kw'),(r'короб','transmission gearbox steptronic'),
                           (r'опци|стандарт','optional standard equipment'),(r'багаж','luggage boot seats litres capacity')]:
         if re.search(pattern,question,re.I):terms.update(extra.split())
     numbers={re.sub(r'[.,]','',n) for n in re.findall(r'\d+(?:[.,]\d+)*',reference)}
     ranked=[]
     for i,line in enumerate(lines):
-        matches=len(terms.intersection(tokens(line)))
+        matches=len(terms.intersection(lexical_terms(line)))
         observed={re.sub(r'[.,]','',n) for n in re.findall(r'\d+(?:[.,]\d+)*',line)}
         ranked.append((2*matches+3*len(numbers.intersection(observed)),i))
     chosen=set()
@@ -136,25 +136,41 @@ def previous_sample():
     return found,version
 
 
-def load_cases(systems,limit,context_bytes,max_input_bytes):
+def load_cases(systems,limit,context_bytes,max_input_bytes,source_root=ROOT):
     rows,_=load_rows(ROOT,'dev','balanced_expanded_v1')
     if limit:rows=rows[:limit]
+    missing = []
+    manifests = {}
+    for system in systems:
+        run = source_root / SOURCES[system][0]
+        manifest = run / 'manifest.json'
+        absent = [row['id'] for row in rows if not (run/'records'/(row['id']+'.json')).is_file()]
+        if not manifest.is_file() or absent:
+            missing.append(f'{system}: {len(absent)}/{len(rows)} ответов отсутствуют; '
+                           f'manifest.json {"есть" if manifest.is_file() else "отсутствует"} ({run})')
+        else:
+            manifests[system] = sha(manifest)
+    if missing:
+        raise ValueError('Неполные исходные dev-прогоны. Укажи --source-root с каталогом results/ прежнего проекта.\n'
+                         + '\n'.join(missing))
     chunks=[json.loads(line) for line in (ROOT/'data/processed/chunks.jsonl').read_text().splitlines() if line.strip()]
     pages={}
     for chunk in chunks:pages.setdefault(chunk['page_id'],[]).append(chunk)
     cases=[]
     for row in rows:
         for system in systems:
-            directory,closed_book=SOURCES[system];path=ROOT/directory/'records'/(row['id']+'.json')
-            record=json.loads(path.read_text());manifest=path.parent.parent/'manifest.json'
-            if record['run_manifest_sha256']!=sha(manifest) or record['question']!=row['question']:raise ValueError('Record differs from source run/question: '+str(path))
+            directory,closed_book=SOURCES[system];path=source_root/directory/'records'/(row['id']+'.json')
+            record=json.loads(path.read_text())
+            if (record['run_manifest_sha256']!=manifests[system] or record['question']!=row['question']
+                    or record['id']!=row['id'] or record['status'] not in ('ok','error')):
+                raise ValueError('Record differs from source run/question: '+str(path))
             case={'code':system+'__'+row['id'],'system':system,'row':row,'record':record,'record_path':path,'record_sha256':sha(path)}
             if record['status']=='ok':
                 try:
                     body=compact_payload(row,record,pages,closed_book,context_bytes)
                     input_bytes=len(PROMPT.encode())+size(body)
                     if input_bytes>max_input_bytes:raise ContextBudgetError('Payload exceeds --max-input-bytes; no silent truncation.')
-                    case.update(payload=body,answer_catalog=body['answer_catalog'],source_catalog=body['source_catalog'],input_bytes=input_bytes,
+                    case.update(payload=body,answer_catalog=body['answer_catalog'],source_catalog=body['source_catalog'],input_bytes=input_bytes,allow_page_source_ids=True,
                         cache_key=digest_text(PROMPT+canonical(body)))
                 except ContextBudgetError as exc:case['input_error']=str(exc)
             cases.append(case)
@@ -162,7 +178,7 @@ def load_cases(systems,limit,context_bytes,max_input_bytes):
 
 
 def report(output,cases,fingerprint):
-    items=[];summary={};usage=Counter();routes=Counter()
+    items=[];summary={};usage=Counter();routes=Counter();search={}
     for case in cases:
         path=output/'records'/(case['code']+'.json');result=json.loads(path.read_text()) if path.exists() else None
         if result and (result['run_sha256']!=fingerprint or result['record_sha256']!=case['record_sha256']):raise ValueError('Saved evaluation differs from run.')
@@ -182,6 +198,10 @@ def report(output,cases,fingerprint):
             'answer':case['record'].get('result',{}).get('answer',''),'reason':case['record'].get('error','') if generation_error else verdict['reason'] if verdict else result.get('error','') if result else '',
             'record_sha256':case['record_sha256']}
         items.append(item)
+        if not SOURCES[case['system']][1] and item['dataset']=='retrieval' and case['row']['gold_page_ids']:
+            trace=case['record'].get('trace',{})
+            metrics=retrieval_metrics(trace.get('retrieval',[]),trace.get('context_chunk_ids',[]),case['row']['gold_page_ids'])
+            search.setdefault(case['system'],[]).append(metrics)
     for system in dict.fromkeys(c['system'] for c in cases):
         group=[r for r in items if r['system']==system];datasets={}
         for dataset in ['all']+sorted({r['dataset'] for r in group}):
@@ -198,10 +218,16 @@ def report(output,cases,fingerprint):
                 'valid_only_mean_provisional':statistics.mean(r['content_score'] for r in known) if known else None,
                 'citation_count':len(citations),'mean_evidence_score_experimental':statistics.mean(citations) if citations else None,
                 'uncertain':sum(r['uncertain'] is True for r in subset)}
-        summary[system]={'datasets':datasets,'citation_metrics_applicable':not SOURCES[system][1]}
+        searches=search.get(system,[])
+        summary[system]={'datasets':datasets,'citation_metrics_applicable':not SOURCES[system][1],
+                         'retrieval_cases':len(searches),
+                         'retrieval':{key:statistics.mean(row[key] for row in searches) for key in searches[0]} if searches else None}
     save(output/'summary.json',{'status':'automatic_ultra_dev_with_explicit_limitations','systems':summary,'routes':dict(routes),'usage_new_calls_only':dict(usage)})
     stream=io.StringIO();w=csv.DictWriter(stream,fieldnames=list(items[0]));w.writeheader();w.writerows(items)
     atomic_text(output/'answers.csv','\ufeff'+stream.getvalue())
+    stream=io.StringIO();w=csv.DictWriter(stream,fieldnames=list(items[0]));w.writeheader()
+    w.writerows(row for row in items if row['judge_status']=='error' or row['uncertain'] is True)
+    atomic_text(output/'review_queue.csv','\ufeff'+stream.getvalue())
     lines=['# Dev: оценка Ultra','', '**Автоматическая оценка с ограничениями. Не независимая человеческая разметка и не финальный test.**','',
         '| Система | Оценено/всего* | Полные | Частичные | Неуспешные | Среднее содержание /2 | Ошибки генерации / судьи |',
         '| --- | ---: | ---: | ---: | ---: | ---: | ---: |']
@@ -209,6 +235,21 @@ def report(output,cases,fingerprint):
         s=value['datasets']['all'];score=s['mean_content_score']
         vals=[s[k] if s[k] is not None else '—' for k in ('full_content','partial_content','failed_content')]
         lines.append(f"| {name} | {s['scored_or_generation_error']}/{s['expected']} | "+' | '.join(map(str,vals))+' | '+('—' if score is None else f'{score:.3f}')+f" | {s['generation_errors']} / {s['judge_errors']} |")
+    lines += ['', '## По задачам', '', '| Система | Задача | Оценено/всего | Среднее содержание /2 | Неуверенные |',
+              '| --- | --- | ---: | ---: | ---: |']
+    for name,value in summary.items():
+        for dataset,stats in value['datasets'].items():
+            if dataset=='all':
+                continue
+            average=stats['mean_content_score']
+            score='—' if average is None else f'{average:.3f}'
+            lines.append(f"| {name} | {dataset} | {stats['scored_or_generation_error']}/{stats['expected']} | {score} | {stats['uncertain']} |")
+    lines += ['', '## Поиск по известным эталонным страницам', '',
+              '| Система | Вопросы | Hit@5 | Context Hit |', '| --- | ---: | ---: | ---: |']
+    for name,value in summary.items():
+        if value['retrieval']:
+            metrics=value['retrieval']
+            lines.append(f"| {name} | {value['retrieval_cases']} | {metrics['hit@5']:.3f} | {metrics['context_hit']:.3f} |")
     lines+=['','*Ошибки генерации входят в знаменатель с нулём. Неудачная оценка судьи не подменяется нулём; до завершения оценки всей группы итоговый балл скрыт.',
         '', '## Расход и повторное использование','',str(dict(routes)),f"\nНовые вызовы в текущих записях: {usage['new_api_attempts']}, total_tokens={usage['total_tokens']}. Архивные попытки/прерванные вызовы без usage не включены.",
         '', '## Ограничения, которые необходимо указать в итогах','',
@@ -251,6 +292,7 @@ def ask(client,case,result,pin,max_tokens):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--systems',nargs='+',choices=list(SOURCES),default=list(SOURCES))
+    p.add_argument('--source-root',type=Path,default=ROOT,help='Project folder containing the original results/ runs.')
     p.add_argument('--output',type=Path,default=ROOT/'results/ultra_dev_compact/v1')
     p.add_argument('--context-bytes',type=int,default=12000);p.add_argument('--max-input-bytes',type=int,default=20000)
     p.add_argument('--max-output-tokens',type=int,default=768);p.add_argument('--max-new-calls',type=int,default=0)
@@ -258,11 +300,11 @@ def main():
     p.add_argument('--retry-errors',action='store_true');p.add_argument('--dry-run',action='store_true');p.add_argument('--report-only',action='store_true')
     args=p.parse_args()
     if len(set(args.systems))!=len(args.systems) or args.context_bytes<1000 or args.max_input_bytes<2000 or args.max_output_tokens<128 or args.max_new_calls<0 or (args.limit is not None and not 1<=args.limit<=131):p.error('Invalid limits/systems.')
-    cases=load_cases(args.systems,args.limit,args.context_bytes,args.max_input_bytes)
+    cases=load_cases(args.systems,args.limit,args.context_bytes,args.max_input_bytes,args.source_root.resolve())
     prior,prior_version=({},None) if args.no_reuse_sample else previous_sample()
     eligible={c['code']:prior[(c['system'],c['row']['id'])] for c in cases if (c['system'],c['row']['id']) in prior and c['record_sha256']==prior[(c['system'],c['row']['id'])]['result']['record_sha256']}
     output=args.output.resolve();output.relative_to(ROOT/'results')
-    paths=[Path(__file__).resolve(),ROOT/'scripts/compare_judges.py',ROOT/'scripts/build_dev_review.py',ROOT/'evaluation/runner.py',ROOT/'evaluation/frozen_inputs.py',ROOT/'version_2/gigachat_qa/client.py',ROOT/'version_2/gigachat_qa/runtime.py',ROOT/'version_2/gigachat_qa/retrieval.py']
+    paths=[Path(__file__).resolve(),ROOT/'scripts/compare_judges.py',ROOT/'scripts/compact_judge_input.py',ROOT/'scripts/build_dev_review.py',ROOT/'evaluation/metrics.py',ROOT/'evaluation/runner.py',ROOT/'evaluation/frozen_inputs.py',ROOT/'version_2/gigachat_qa/client.py',ROOT/'version_2/gigachat_qa/runtime.py']
     frozen={'protocol':'ultra_compact_v1','model':MODEL,'prompt':PROMPT,'case_codes':[c['code'] for c in cases],
         'source_records_sha256':{c['code']:c['record_sha256'] for c in cases},'context_bytes':args.context_bytes,'max_input_bytes':args.max_input_bytes,
         'max_output_tokens':args.max_output_tokens,'reuse_sample':not args.no_reuse_sample,'prior_judgments_sha256':{k:v['sha256'] for k,v in eligible.items()},
@@ -323,7 +365,6 @@ def main():
                     save(path,result);raise
                 result['elapsed_seconds']=time.monotonic()-started;save(path,result)
                 print(f'{n}/{len(cases)} {case["code"]}: '+result['status']+' '+result.get('route',''),flush=True)
-                report(output,cases,fingerprint)
         except (ApiError,KeyboardInterrupt,CallBudgetReached) as exc:
             stopped=True;print('Stopped; saved results preserved: '+str(exc),file=sys.stderr)
         finally:report(output,cases,fingerprint)

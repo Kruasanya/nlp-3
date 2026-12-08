@@ -371,7 +371,14 @@ def ask(client, embedder, question, cfg=None):
                 {'role':'user','content':'Исправь только нарушение схемы или цитирования: '+str(exc)+
                  ' Используй исходные sources. Не придумывай факты и не ослабляй требования. Верни весь исправленный JSON.'}]
     generation_attempts = attempt + 1
-    if structured and cfg.get('evidence_review', False) and answer['action'] in {'answer','correct_premise'}:
+    review_enabled = cfg.get('evidence_review', False)
+    if structured and review_enabled and cfg.get('evidence_review_complex_only'):
+        review_enabled = bool(
+            answer['action'] == 'correct_premise'
+            or intent['computed_selection'] or intent['computed_comparison']
+            or re.search(r'сравн|разниц|отлича|против|\bvs\b|на сколько|насколько|какие из|выбери|подбери|больше|меньше|быстрее', question, re.I)
+        )
+    if structured and review_enabled and answer['action'] in {'answer','correct_premise'}:
         from .structured import EVIDENCE_REVIEW
         draft_answer = answer
         review_messages = messages[:2] + [

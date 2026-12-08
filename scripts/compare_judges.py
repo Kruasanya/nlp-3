@@ -8,6 +8,7 @@ import statistics
 import sys
 import time
 from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -15,8 +16,7 @@ sys.path[:0]=[str(ROOT),str(ROOT/'version_2'),str(ROOT/'scripts')]
 from evaluation.runner import load_rows,save,sha
 from gigachat_qa.client import ApiError,Client
 from gigachat_qa.runtime import exclusive_run
-from judge_answers_v2 import catalogs
-from check_three_rag import judge_payload,atomic_text,timestamp
+from compact_judge_input import ARCHIVE, MAX_COMPLETION_TOKENS, PROMPT as COMPACT_PROMPT, encode, load_archive
 
 MODELS={'ultra':'GigaChat-3-Ultra','max':'GigaChat-2-Max'}
 REFERENCE=ROOT/'experiments/manual_sample_v1'
@@ -46,7 +46,21 @@ class JudgeContractError(ValueError):pass
 class ModelVersionChanged(ValueError):pass
 
 
+def timestamp():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def atomic_text(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + '.tmp')
+    temporary.write_text(text, encoding='utf-8')
+    temporary.replace(path)
+
+
 def load_sample(limit=None):
+    from judge_answers_v2 import catalogs
+    from check_three_rag import judge_payload
+
     reviews=json.loads((REFERENCE/'reviews.json').read_text())
     selection=json.loads((REFERENCE/'selection.json').read_text())
     if len(reviews)!=50 or len({r['code'] for r in reviews})!=50:
@@ -110,23 +124,32 @@ def parse_response(raw,case):
     if evidence is not None and (type(evidence) is not int or evidence not in (0,1,2)):raise JudgeContractError('Invalid evidence_score.')
     if case['payload']['closed_book'] and evidence is not None:raise JudgeContractError('Closed-book evidence_score must be null.')
     if type(value['uncertain']) is not bool or not isinstance(value['reason'],str) or not value['reason'].strip():raise JudgeContractError('Missing reason/uncertainty.')
-    for key,catalog in [('answer_ids',case['answer_catalog']),('source_ids',case['source_catalog'])]:
+    sources = case['source_catalog']
+    if 'prompt' in case or case.get('allow_page_source_ids'):
+        # A page ID identifies the page only, never a particular excerpt.
+        sources = {**sources, **{item['page_id']: {'page_id': item['page_id']}
+                                 for item in sources.values()}}
+    for key,catalog in [('answer_ids',case['answer_catalog']),('source_ids',sources)]:
         ids=value[key]
         if not isinstance(ids,list) or any(not isinstance(i,str) for i in ids) or len(set(ids))!=len(ids) or any(i not in catalog for i in ids):
             raise JudgeContractError('Unknown/duplicate '+key+'; use catalog IDs.')
     if not value['answer_ids']:raise JudgeContractError('Select at least A0 as the actual answer witness.')
     # No policy overrides or reference-aware repairs: preserve the model's scores for a fair comparison.
     return {**value,'answer_quotes':[case['answer_catalog'][i] for i in value['answer_ids']],
-            'source_quotes':[{**case['source_catalog'][i],'source_id':i} for i in value['source_ids']]}
+            'source_quotes':[{**sources[i],'source_id':i} for i in value['source_ids']]}
 
 
 def judge_one(client,model,case,result,pin_path):
-    messages=[{'role':'system','content':PROMPT},{'role':'user','content':json.dumps(case['payload'],ensure_ascii=False)}]
+    compact = 'prompt' in case
+    content = encode(case['payload']) if compact else json.dumps(case['payload'],ensure_ascii=False)
+    messages=[{'role':'system','content':case.get('prompt',PROMPT)},{'role':'user','content':content}]
+    max_tokens = case.get('max_tokens',1536)
+    format_attempts = case.get('format_attempts',2)
     result['calls']=[]
-    for attempt in range(2):
-        call={'model':model,'messages':messages,'max_tokens':1536}
+    for attempt in range(format_attempts):
+        call={'model':model,'messages':messages,'max_tokens':max_tokens}
         result['calls'].append(call)
-        raw=client.chat(model,messages,max_tokens=1536);call['response']=raw
+        raw=client.chat(model,messages,max_tokens=max_tokens);call['response']=raw
         version=raw.get('model')
         if not isinstance(version,str) or not version:raise JudgeContractError('Provider returned no model identifier.')
         if pin_path.exists() and json.loads(pin_path.read_text())['response_model']!=version:
@@ -135,7 +158,7 @@ def judge_one(client,model,case,result,pin_path):
         try:return parse_response(raw,case)
         except JudgeContractError as exc:
             call['validation_error']=str(exc)
-            if attempt==1:raise
+            if attempt+1==format_attempts:raise
             content=(raw.get('choices') or [{}])[0].get('message',{}).get('content','')
             messages=messages+[{'role':'assistant','content':content or ''},
                 {'role':'user','content':'Исправь только нарушение JSON/ссылок: '+str(exc)+
@@ -262,15 +285,24 @@ def make_report(output,cases,judges,fingerprint):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--judges',nargs='+',choices=list(MODELS),default=list(MODELS))
-    p.add_argument('--output',type=Path,default=ROOT/'results/judge_comparison/ultra_max_sample_v1')
+    p.add_argument('--judges',nargs='+',choices=list(MODELS))
+    p.add_argument('--output',type=Path)
     p.add_argument('--limit',type=int,help='First N reviewed records for a smoke run; use a separate output.')
+    p.add_argument('--compact',action='store_true',help='Use compact prompts from the published comparison traces.')
+    p.add_argument('--cases',nargs='+',help='Specific archived case IDs for a compact pilot.')
     p.add_argument('--retry-errors',action='store_true');p.add_argument('--dry-run',action='store_true')
     p.add_argument('--report-only',action='store_true',help='Rebuild reports from saved judgments, no API.')
     args=p.parse_args()
+    args.judges = args.judges or (['ultra'] if args.compact else list(MODELS))
     if len(set(args.judges))!=len(args.judges) or (args.limit is not None and not 1<=args.limit<=50):p.error('Unique judges and limit 1..50 required.')
-    cases=load_sample(args.limit)
-    output=args.output.resolve();output.relative_to(ROOT/'results')
+    if args.cases and (not args.compact or args.limit is not None):
+        p.error('--cases requires --compact and cannot be combined with --limit.')
+    if args.compact and not args.output:
+        p.error('--compact requires a separate --output directory.')
+    cases = list(load_archive(ARCHIVE,args.cases))[:args.limit] if args.compact else load_sample(args.limit)
+    output=(args.output or ARCHIVE).resolve();output.relative_to(ROOT/'results')
+    if args.compact and (output == ARCHIVE or ARCHIVE in output.parents):
+        p.error('Choose an output outside the published comparison archive.')
     paths=[Path(__file__).resolve(),ROOT/'scripts/check_three_rag.py',ROOT/'scripts/judge_answers_v2.py',ROOT/'evaluation/runner.py',ROOT/'evaluation/frozen_inputs.py',ROOT/'version_2/gigachat_qa/client.py',ROOT/'version_2/gigachat_qa/runtime.py']
     frozen={'protocol':'ultra_max_reference_sample_v1','models':{j:MODELS[j] for j in args.judges},'prompt':PROMPT,
         'api_response_format':None,'temperature':0,'max_tokens':1536,'format_attempts':2,
@@ -279,11 +311,19 @@ def main():
         'corpus_sha256':sha(ROOT/'data/processed/chunks.jsonl'),
         'implementation_sha256':{str(path.relative_to(ROOT)):sha(path) for path in paths},
         'order':'Alternate judge order per case; independent prompts, no history except one format repair.'}
+    if args.compact:
+        frozen.update(protocol='ultra_max_compact_sample_v1',prompt=COMPACT_PROMPT,
+                      max_tokens=MAX_COMPLETION_TOKENS,format_attempts=1,
+                      order='Alternate judge order per case; one independent request per judge and case.',
+                      archived_trace_sha256={c['code']:c['trace_sha256'] for c in cases})
+        helper = ROOT/'scripts/compact_judge_input.py'
+        frozen['implementation_sha256'][str(helper.relative_to(ROOT))]=sha(helper)
     if (output/'run.json').exists():
         if json.loads((output/'run.json').read_text())!=frozen:raise ValueError('Code/input/reference changed; choose a new --output.')
     elif output.exists() and any(output.iterdir()):raise ValueError('Output is nonempty without run.json.')
     expected=sum(c['record']['status']=='ok' for c in cases)
-    print(f'{len(cases)} frozen cases × {len(args.judges)} judges; {expected*len(args.judges)} planned LLM judgments, plus at most one format repair each.',flush=True)
+    repairs = '' if args.compact else ', plus at most one format repair each'
+    print(f'{len(cases)} frozen cases × {len(args.judges)} judges; {expected*len(args.judges)} planned LLM judgments{repairs}.',flush=True)
     print(f'{len(cases)-expected} generation errors per judge are skipped, not scored by an LLM. No QA generation.',flush=True)
     print('Output: '+str(output),flush=True)
     if args.dry_run:
