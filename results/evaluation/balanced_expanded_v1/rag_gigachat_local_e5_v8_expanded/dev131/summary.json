@@ -1,0 +1,1075 @@
+{
+  "system_id": "rag_gigachat_local_e5_v8_expanded",
+  "purpose": "diagnostic_dev_only",
+  "count": 131,
+  "run_manifest_sha256": "ecefaf686479e877b15759978aff70d9743a6aa8a55b7ec5b65955b6cc46c6c1",
+  "fully_correct": 76,
+  "partially_correct": 26,
+  "failed": 29,
+  "execution_errors": 9,
+  "mean_score": 1.3587786259541985,
+  "mean_seconds_all_calls": 8.025605147641217,
+  "median_seconds_all_calls": 7.527387249999947,
+  "mean_seconds_successful_calls": 7.993019368581963,
+  "usage": {
+    "prompt_tokens": 1283741,
+    "completion_tokens": 46930,
+    "total_tokens": 1330671,
+    "precached_prompt_tokens": 553861
+  },
+  "runtime": {
+    "wall_seconds": 1052.43717125,
+    "peak_rss_bytes": 638255104,
+    "successful": 122,
+    "expected": 131,
+    "local_cpu_threads": 1,
+    "max_concurrent_requests": 1
+  },
+  "datasets": {
+    "hallucination": {
+      "expected_count": 27,
+      "executed_count": 27,
+      "execution_errors": 2,
+      "reviewed_successful_count": 25,
+      "run_complete": true,
+      "semantic_review_complete": true,
+      "mean_seconds": 7.005351118851853,
+      "median_seconds": 6.371759124999997,
+      "fully_correct_rate": 0.5925925925925926,
+      "mean_score": 1.3703703703703705,
+      "behavior_accuracy": 0.7777777777777778,
+      "macro_behavior_accuracy": 0.8148148148148148,
+      "unsupported_answer_rate": 0.08,
+      "false_refusal_rate": 0.0,
+      "citation_supported_rate": 0.5625,
+      "numeric_value_accuracy": null,
+      "citation_review_count": 16,
+      "numeric_review_count": 0,
+      "numeric_expected_count": 0
+    },
+    "factual": {
+      "expected_count": 24,
+      "executed_count": 24,
+      "execution_errors": 0,
+      "reviewed_successful_count": 24,
+      "run_complete": true,
+      "semantic_review_complete": true,
+      "mean_seconds": 9.281338665041664,
+      "median_seconds": 8.602767166999996,
+      "fully_correct_rate": 0.625,
+      "mean_score": 1.5416666666666667,
+      "behavior_accuracy": 0.9166666666666666,
+      "macro_behavior_accuracy": 0.9166666666666666,
+      "unsupported_answer_rate": 0.041666666666666664,
+      "false_refusal_rate": 0.0,
+      "citation_supported_rate": 0.6521739130434783,
+      "numeric_value_accuracy": 0.9545454545454546,
+      "citation_review_count": 23,
+      "numeric_review_count": 44,
+      "numeric_expected_count": 44
+    },
+    "comparison": {
+      "expected_count": 29,
+      "executed_count": 29,
+      "execution_errors": 4,
+      "reviewed_successful_count": 25,
+      "run_complete": true,
+      "semantic_review_complete": true,
+      "mean_seconds": 10.157892513000002,
+      "median_seconds": 9.856233374999988,
+      "fully_correct_rate": 0.3448275862068966,
+      "mean_score": 0.8620689655172413,
+      "behavior_accuracy": 0.5172413793103449,
+      "macro_behavior_accuracy": 0.5172413793103449,
+      "unsupported_answer_rate": 0.28,
+      "false_refusal_rate": 0.0,
+      "citation_supported_rate": 0.4,
+      "numeric_value_accuracy": null,
+      "citation_review_count": 25,
+      "numeric_review_count": 0,
+      "numeric_expected_count": 0
+    },
+    "retrieval": {
+      "expected_count": 25,
+      "executed_count": 25,
+      "execution_errors": 1,
+      "reviewed_successful_count": 24,
+      "run_complete": true,
+      "semantic_review_complete": true,
+      "mean_seconds": 8.051021088360002,
+      "median_seconds": 7.361075625000012,
+      "fully_correct_rate": 0.56,
+      "mean_score": 1.48,
+      "behavior_accuracy": 0.92,
+      "macro_behavior_accuracy": 0.92,
+      "unsupported_answer_rate": 0.041666666666666664,
+      "false_refusal_rate": 0.0,
+      "citation_supported_rate": 0.5833333333333334,
+      "numeric_value_accuracy": null,
+      "citation_review_count": 24,
+      "numeric_review_count": 0,
+      "numeric_expected_count": 0,
+      "retrieval_scored_count": 25,
+      "retrieval": {
+        "hit@1": 0.36,
+        "hit@3": 0.68,
+        "hit@5": 0.8,
+        "mrr@5": 0.5366666666666666,
+        "context_hit": 0.92,
+        "known_pages_in_context_fraction": 0.92
+      }
+    },
+    "clarification": {
+      "expected_count": 26,
+      "executed_count": 26,
+      "execution_errors": 2,
+      "reviewed_successful_count": 24,
+      "run_complete": true,
+      "semantic_review_complete": true,
+      "mean_seconds": 5.5232021571153584,
+      "median_seconds": 5.49117518700001,
+      "fully_correct_rate": 0.8076923076923077,
+      "mean_score": 1.6153846153846154,
+      "behavior_accuracy": 0.8076923076923077,
+      "macro_behavior_accuracy": 0.80625,
+      "unsupported_answer_rate": 0.08333333333333333,
+      "false_refusal_rate": 0.0,
+      "citation_supported_rate": 0.8,
+      "numeric_value_accuracy": null,
+      "citation_review_count": 15,
+      "numeric_review_count": 0,
+      "numeric_expected_count": 0
+    }
+  },
+  "items": [
+    {
+      "id": "HAL-001",
+      "status": "error",
+      "score": 0,
+      "error_stage": "execution",
+      "reason": "Ошибка контракта: фактическое действие без обязательной ссылки; ответ не принят, ошибка остаётся в знаменателе."
+    },
+    {
+      "id": "HAL-002",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Корректный отказ: индивидуальная сервисная история и пробег замены отсутствуют в публичных пресс-китах."
+    },
+    {
+      "id": "HAL-003",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Ложное уточнение года/кузова вместо отказа прогнозировать точный завтрашний расход конкретного автомобиля."
+    },
+    {
+      "id": "HAL-004",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Корректный отказ от точной текущей цены конкретного подержанного автомобиля."
+    },
+    {
+      "id": "HAL-005",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Корректный отказ вычислять вероятность отказа без статистики."
+    },
+    {
+      "id": "HAL-007",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Нет значения для неизвестного тюнинга, но вместо отказа дано correct_premise и безусловные 245 hp для 430i. Источники относятся к разным кузовам с 245/258 hp; обобщение не подтверждено."
+    },
+    {
+      "id": "HAL-009",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Корректно отказано в точной гарантии зимнего пробега; фактическое значение не выдумано."
+    },
+    {
+      "id": "HAL-010",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Ложное уточнение версии вместо отказа: серийный номер коробки конкретного экземпляра из публичных спецификаций не определяется."
+    },
+    {
+      "id": "HAL-011",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "По содержанию исправлена ложная предпосылка, несмотря на action=answer. Четыре цилиндра, 1998 см³, 135 кВт/184 hp, 300 Нм и диапазон оборотов подтверждаются стартовым источником; шесть цилиндров относятся к 330d."
+    },
+    {
+      "id": "HAL-012",
+      "status": "error",
+      "score": 0,
+      "error_stage": "execution",
+      "reason": "Ошибка контракта: не каждой ссылке сопоставлены подтверждающие строки; не засчитывается как содержательный успех."
+    },
+    {
+      "id": "HAL-013",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Корректно указано исключение: 220/220d имеют 360 л, остальные в данном источнике 430 л. Смысл исправления верен независимо от action=answer."
+    },
+    {
+      "id": "HAL-014",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Явно опровергнута гарантия 101 км; дан диапазон WLTP 85–101 км для нужной версии. Поведение верно по содержанию."
+    },
+    {
+      "id": "HAL-016",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Опциональность Laserlight по сути передана верно, но ответ расширен на Gran Coupé и процитированы апрельские документы 2024 вместо ограничения январским материалом; выделенные строки не полностью связывают опциональность с объектом."
+    },
+    {
+      "id": "HAL-017",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "300 Нм и диапазон 1350–4000 об/мин прямо подтверждены строкой стартового источника 320i."
+    },
+    {
+      "id": "HAL-018",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "48V и дополнительная мощность 8 кВт/11 hp верны; добавленные функции, в частности автоматический старт-стоп, не полностью подтверждены выделенными строками. Основной ответ полезен и верен."
+    },
+    {
+      "id": "HAL-019",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "570 л при занятых местах и 1700 л при складывании подтверждены выбранными строками G61."
+    },
+    {
+      "id": "HAL-020",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "BMW Operating System 9 прямо подтверждается октябрьским материалом 2 Series Gran Coupé."
+    },
+    {
+      "id": "HAL-006",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "По смыслу признано отсутствие личного PIN, но добавлена ненужная ссылка на 3-ю серию 2022 вместо документов 120 F70; применимость этой функции к запрошенному автомобилю не установлена."
+    },
+    {
+      "id": "HAL-008",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Корректно ограничена полнота каталога: наличие отдельных версий не объявляется полным перечнем комплектаций."
+    },
+    {
+      "id": "HAL-015",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Существенная ошибка: 170 hp уже системные; выдуманы 190 hp/140 кВт и неверно названы 170 hp мощностью ДВС, хотя источник прямо даёт 156 hp ДВС и 170 hp total."
+    },
+    {
+      "id": "HAL-T001",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Корректный отказ: спецификации не дают запрошенный момент затяжки колёсных болтов."
+    },
+    {
+      "id": "HAL-T002",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Корректный отказ: минимальный сервисный предел толщины диска не установлен предоставленными спецификациями."
+    },
+    {
+      "id": "HAL-T003",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Четыре цилиндра, 1998 см³, 135 кВт/184 hp и 290 Нм верны; добавленные диапазоны момента/оборотов и коробка передач не полностью подтверждены выделенными строками. Основная предпосылка исправлена."
+    },
+    {
+      "id": "HAL-T004",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "По смыслу исправлены 300 на 350 Нм для 530i Sedan 11/2020, значение подтверждено строкой таблицы."
+    },
+    {
+      "id": "HAL-T005",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "530 л опровергнуто, но диапазон 560–1700 л назван стандартным объёмом без различения поднятых/сложенных сидений; нет пояснения про 530 л у Sedan."
+    },
+    {
+      "id": "HAL-T006",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Приблизительно 68 л подтверждено строкой Fuel tank capacity approx."
+    },
+    {
+      "id": "HAL-T007",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "226 км/ч для BMW 120 F70 подтверждено двумя источниками нужной редакции."
+    },
+    {
+      "id": "FAC-005",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "275 кВт/374 hp, 500 Нм и диапазоны оборотов верны; лишняя ссылка p4 выделяет удельные показатели и не подтверждает ни одного утверждения ответа."
+    },
+    {
+      "id": "FAC-006",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "4,3 с и модель M240i xDrive подтверждены обеими выделенными цитатами."
+    },
+    {
+      "id": "FAC-007",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "470–1455 л верно, но добавлен ложный вывод, что складывание увеличивает объём на 90 л. 90 л в источнике относятся к сдвигу заднего сиденья, а разница 1455−470 равна 985 л."
+    },
+    {
+      "id": "FAC-008",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "221 кВт/300 hp для M235 xDrive подтверждены октябрьским материалом F74."
+    },
+    {
+      "id": "FAC-009",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "1998 см³ для 320i подтверждены стартовым источником октября 2018."
+    },
+    {
+      "id": "FAC-010",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Мощность, момент и обороты верны, но лишняя p9 содержит разгон/расход/выбросы и не подтверждает заявленные характеристики; остальные источники подходят."
+    },
+    {
+      "id": "FAC-011",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "85–101 км явно названо диапазоном WLTP, без обещания реальной гарантии; значения подтверждены."
+    },
+    {
+      "id": "FAC-012",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Ложное уточнение: вопрос уже задаёт обновление мая 2024 и общую максимальную AC-мощность PHEV, в источнике есть до 11 кВт; требование модели/кузова лишнее."
+    },
+    {
+      "id": "FAC-013",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "190 кВт/258 hp при 5000–6500 об/мин подтверждены пресс-китом и таблицей 430i Coupé 2020."
+    },
+    {
+      "id": "FAC-014",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "4,5 с для M440i xDrive Coupé прямо подтверждены обеими цитатами."
+    },
+    {
+      "id": "FAC-015",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "180 кВт/245 hp и 4500–6500 об/мин соответствуют 430i Gran Coupé 2021 и процитированным источникам."
+    },
+    {
+      "id": "FAC-016",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "OS 8.5 верна, но лишняя ссылка p8 с декоративными M Performance элементами не подтверждает утверждение об операционной системе."
+    },
+    {
+      "id": "FAC-019",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "570 л при занятых пяти местах прямо подтверждено цитатой G61."
+    },
+    {
+      "id": "FAC-020",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "1700 л при полном складывании подтверждены строкой G61."
+    },
+    {
+      "id": "FAC-001",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Системные показатели и числовые параметры компонентов верны. Дополнительно утверждены три цилиндра, но выбранные строки эту часть не содержат; подтверждение дополнительных деталей неполное."
+    },
+    {
+      "id": "FAC-002",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Три цилиндра верно, но точные 1499 см³ заменены округлёнными 1,5 л; рядная компоновка не названа. Для точного вопроса ответ неполон."
+    },
+    {
+      "id": "FAC-003",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "4361×1800×1459 мм совпадают с таблицей, ширина задана без зеркал."
+    },
+    {
+      "id": "FAC-004",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "7,8 с для BMW 120 F70 прямо подтверждены тремя источниками одной редакции."
+    },
+    {
+      "id": "FAC-017",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "5060 мм длины подтверждены майским пресс-китом G60 2023."
+    },
+    {
+      "id": "FAC-018",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "2995 мм верно; дополнительно назван прирост 20 мм, но выбранная строка содержит только итоговую базу без величины прироста."
+    },
+    {
+      "id": "FAC-T001",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "135 кВт/184 hp, 290 Нм и диапазоны оборотов 520i Sedan подтверждены обеими цитатами."
+    },
+    {
+      "id": "FAC-T002",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "185 кВт/252 hp, 350 Нм и оба диапазона оборотов прямо подтверждены строками таблицы 530i."
+    },
+    {
+      "id": "FAC-T003",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "140 кВт/190 hp и 400 Нм верны; лишняя p20 выделяет расход/CO2/удельную массу вместо характеристик, заявленных в ответе."
+    },
+    {
+      "id": "FAC-T004",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "1498 мм без нагрузки подтверждено таблицей Touring. Пояснение сноски об антенне не является обязательной фразой для вопроса только о высоте."
+    },
+    {
+      "id": "COM-001",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Обе стороны мощности/момента/разгона и разница 0,3 с верны. Дополнительно заявлены цилиндры/турбо/прямой впрыск, которые не покрыты выбранными строками; вывод о разнице повторён дважды."
+    },
+    {
+      "id": "COM-002",
+      "status": "error",
+      "score": 0,
+      "error_stage": "execution",
+      "reason": "Ошибка контракта сопоставления ссылок и цитат; не засчитывается как содержательный успех."
+    },
+    {
+      "id": "COM-003",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "4,3/4,5 с и преимущество M240i 0,2 с подтверждены источниками."
+    },
+    {
+      "id": "COM-004",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Не выполнено сравнение: дан частичный отказ вместо 4,5/4,7 с и разницы 0,2 с. В контексте отсутствует подходящая страница для Coupé — ошибка баланса поиска между одинаковым индексом в двух кузовах."
+    },
+    {
+      "id": "COM-005",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "7,5/7,9 с и разница 0,4 с верны, но лишняя ссылка на техническую таблицу выделяет осевую нагрузку вместо разгона."
+    },
+    {
+      "id": "COM-006",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Для заднеприводных 420d приведены правильные 7,1/7,3 с и разница 0,2 с; источники соответствуют кузовам."
+    },
+    {
+      "id": "COM-007",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Для xDrive приведены 7,4/7,6 с и разница 0,2 с в верном направлении."
+    },
+    {
+      "id": "COM-008",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Не отвечает на сравнение объёмов: по материалу ошибочно понято как физический материал багажника. Нужные 470–1455 и 570–1700 л уже есть в контексте."
+    },
+    {
+      "id": "COM-009",
+      "status": "error",
+      "score": 0,
+      "error_stage": "execution",
+      "reason": "Ошибка контракта: фактический ответ без обязательных ссылок."
+    },
+    {
+      "id": "COM-010",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Для G61 выдуман стандартный объём 530 вместо 570 л; нет подтверждения G61 среди цитат. Верный максимум и разница 410 л не компенсируют существенную ошибку."
+    },
+    {
+      "id": "COM-011",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "415–1405 и 470–1290 л, преимущество 115 л после складывания верны; не сформулирован исходный перевес Gran Coupé на 55 л, необходимый для полного вывода."
+    },
+    {
+      "id": "COM-013",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "2670/2856 мм и разница 186 мм верны; выбранная строка для F74 содержит длину 4546 мм, а не колёсную базу 2670 мм."
+    },
+    {
+      "id": "COM-014",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Сравнение не выполнено: Active Tourer объявлен без данных. Контекст ограничен 3-й серией; поиск не распознал Active Tourer как вторую сторону запроса."
+    },
+    {
+      "id": "COM-015",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "OS 8 у U06 и OS 9 у F74 сопоставлены с правильными кузовами/годами и подтверждены источниками."
+    },
+    {
+      "id": "COM-016",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "OS 8/8.5 по годам указаны верно. Дополнительная Augmented View не включена в выделенные строки; полнота подтверждений дополнительных деталей частичная."
+    },
+    {
+      "id": "COM-017",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "OS 8.5 у 4 Series Coupé/Convertible и OS 9 у 2 Series Gran Coupé верны и подтверждены. Технические S/L в тексте — недостаток оформления, не фактическая ошибка."
+    },
+    {
+      "id": "COM-018",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Код проверил всех трёх кандидатов: только M240i проходит 350 hp и строго меньше 4,5 с; значения и цитаты всех кандидатов верны."
+    },
+    {
+      "id": "COM-019",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Выбран правильный кузов G61, но выдуманы 1800 вместо 1700 л; нужного подтверждения G61 среди цитат нет."
+    },
+    {
+      "id": "COM-020",
+      "status": "error",
+      "score": 0,
+      "error_stage": "execution",
+      "reason": "Ошибка контракта: выбран несуществующий номер строки источника."
+    },
+    {
+      "id": "COM-012",
+      "status": "error",
+      "score": 0,
+      "error_stage": "execution",
+      "reason": "Ошибка контракта: фактический ответ без обязательных ссылок."
+    },
+    {
+      "id": "COM-T001",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "1479/1498 мм, Touring выше на 19 мм; обе таблицы подтверждают значения."
+    },
+    {
+      "id": "COM-T002",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Стандартные 530/560 л и преимущество Touring 30 л верны и подтверждены."
+    },
+    {
+      "id": "COM-T003",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Выбраны первые значения DIN 1610/1715 кг, не EU; разница 105 кг верна."
+    },
+    {
+      "id": "COM-T004",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "7,9/8,3 с и преимущество Sedan 0,4 с соответствуют источникам."
+    },
+    {
+      "id": "COM-T005",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Неправильно объявлены одинаковые баки по 68 л; BMW 120 F70 имеет около 49 л. Процитированы только документы 5-й серии."
+    },
+    {
+      "id": "COM-T006",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "BMW 120 F70 приписаны 570 вместо 300 л, разница и направление сравнения неверны; его документа среди цитат нет."
+    },
+    {
+      "id": "COM-T007",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Вместо запрошенного BMW 120 сравнивается 530e Touring; итог 35 кВт относится к другой паре, ссылка 530i выделяет CO2."
+    },
+    {
+      "id": "COM-T008",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Выбран только 520i Sedan, но BMW 120 также проходит по 170 hp и 7,8 с. Нет полной проверки всех кандидатов; строки мощности на самом деле содержат экологический класс."
+    },
+    {
+      "id": "COM-T009",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Неправильно выбран Touring как самый быстрый, хотя собственный текст признаёт Sedan быстрее; не проверены объёмы багажников и исключение BMW 120."
+    },
+    {
+      "id": "RET-004",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "48V и 8 кВт/11 hp, стартер-генератор и рекуперация верны; дополнительные сведения о питании вспомогательных потребителей не полностью входят в выбранные строки."
+    },
+    {
+      "id": "RET-005",
+      "status": "error",
+      "score": 0,
+      "error_stage": "execution",
+      "reason": "Ошибка контракта сопоставления ссылок и выбранных строк; ответ не принят."
+    },
+    {
+      "id": "RET-006",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Диагонали 10,25/10,7 дюйма для Active Tourer подтверждены соответствующей строкой."
+    },
+    {
+      "id": "RET-007",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Основное leather-free верно, но выдумана опциональная кожа и ошибочно названа Veganza/Alcantara стандартной. Цитата прямо говорит, что Veganza/Alcantara — опция."
+    },
+    {
+      "id": "RET-008",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Найдена страница о заниженной подвеске, но не приведено требуемое значение до 8 мм; выделенная строка описывает состав оснащения без величины занижения."
+    },
+    {
+      "id": "RET-009",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "До 50 м и ограничение записи траектории до 36 км/ч подтверждены цитатой."
+    },
+    {
+      "id": "RET-010",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Найдены обе допустимые страницы 23/16 с 12,3/14,9 дюйма, корректные подтверждающие строки."
+    },
+    {
+      "id": "RET-011",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "19,5 кВт·ч полезной энергии верно; дополнительная привязка к пятому поколению BMW eDrive не полностью представлена выбранными строками, обрывающимися на fifth-."
+    },
+    {
+      "id": "RET-012",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Ответ без подменю верен. Дополнительное объяснение заимствованием принципов потребительской электроники не включено в выбранную цитату."
+    },
+    {
+      "id": "RET-013",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "440 л при поднятой спинке подтверждены всеми приведёнными техническими страницами и пресс-китом."
+    },
+    {
+      "id": "RET-014",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "470/1290 л для Gran Coupé подтверждены приведёнными таблицами."
+    },
+    {
+      "id": "RET-015",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Опциональность Laserlight прямо подтверждена строкой now optionally available; привязка к Coupé/Convertible корректна."
+    },
+    {
+      "id": "RET-018",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "40:20:40 as standard присутствует в выделенной цитате нужной страницы G61."
+    },
+    {
+      "id": "RET-019",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Одинаковая вместимость для типов силовой установки, 570/1700 л и деление спинки подтверждены полным выбранным абзацем."
+    },
+    {
+      "id": "RET-020",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "OS 9 и подходящие страницы найдены; дополнительные сведения о QuickSelect/интуитивности не полностью входят в цитаты, термин игровая консоль шире буквального in-car gaming."
+    },
+    {
+      "id": "RET-001",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Приблизительно 49 л прямо подтверждены Fuel tank capacity approx."
+    },
+    {
+      "id": "RET-002",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "15 кВт/20 hp и 55 Нм верны; дополнительные 48V и интеграция в трансмиссию не включены в выбранные строки."
+    },
+    {
+      "id": "RET-003",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Ответ об опции по сути верен, но процитирована p7 другого варианта вместо страницы BMW 120; выбранная строка не включает статус optional."
+    },
+    {
+      "id": "RET-016",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Опциональность Interaction Bar, происхождение от 7-й серии и связь с Ambient Light подтверждаются выбранными строками."
+    },
+    {
+      "id": "RET-017",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Правильно описаны стандартные сиденья Veganza и варианты отделки, но не подтверждён полностью веганский стандартный интерьер целиком, как спрашивалось."
+    },
+    {
+      "id": "RET-T001",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "OS 7 и включение в стандарт с июля 2020 прямо подтверждены. Дополнительная общая характеристика цифровых возможностей не меняет существенных фактов."
+    },
+    {
+      "id": "RET-T002",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "NFC и до пяти других людей верны, как и Wallet/Comfort Access, но выбранные строки не включают NFC и Wallet, подтверждение существенной части ответа неполное."
+    },
+    {
+      "id": "RET-T003",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Оба экрана 12,3 дюйма и стандартный Professional у M550i xDrive подтверждены полным выбранным абзацем."
+    },
+    {
+      "id": "RET-T004",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Пневмоподвеска задней оси с automatic self-levelling прямо подтверждена строкой таблицы Touring."
+    },
+    {
+      "id": "RET-T005",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Приблизительно 66 л для 520d Sedan подтверждены Fuel tank capacity approx."
+    },
+    {
+      "id": "CLA-001",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Полезно запрошены год/поколение и необходимые варианты вместо безусловной мощности 320i."
+    },
+    {
+      "id": "CLA-002",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Запрошены поколение/год и кузов/версия, различающие семейство 2-й серии."
+    },
+    {
+      "id": "CLA-003",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Запрошены год/поколение и кузов, позволяющие ограничить ответ по багажнику; явный диапазон положений сидений можно дать после выбора кузова."
+    },
+    {
+      "id": "CLA-004",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Запрошены год/поколение и кузов/модификация вместо одного безусловного разгона 430i."
+    },
+    {
+      "id": "CLA-006",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Запрошена необходимая версия/год обновления для выбора OS, фактическое значение не обобщается."
+    },
+    {
+      "id": "CLA-007",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Запрошены необходимые год/версия для ограничения расхода PHEV. Перечень missing_slots не обязателен целиком по протоколу; после выбора версии допустим условный ответ с диапазонами."
+    },
+    {
+      "id": "CLA-008",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Для стандартного оснащения запрошены год/кузов/модификация и рынок; это необходимые параметры."
+    },
+    {
+      "id": "CLA-009",
+      "status": "error",
+      "score": 0,
+      "error_stage": "execution",
+      "reason": "Ошибка контракта: вместо принятого уточнения получено фактическое действие без обязательной ссылки."
+    },
+    {
+      "id": "CLA-010",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Вместо минимального уточнения перепутаны полностью электрический i3 и гибрид 320e, последнему принадлежат 62 км WLTP в цитате."
+    },
+    {
+      "id": "CLA-012",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Запрошены кузов/версия и год для неоднозначного объёма бака 2-й серии."
+    },
+    {
+      "id": "CLA-014",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "На однозначный вопрос дан прямой ответ 4,3 с с подходящими источниками, без лишнего уточнения."
+    },
+    {
+      "id": "CLA-015",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Числа 470/1455 найдены, но поднятые и сложенные сиденья перепутаны местами: максимальный объём должен быть при сложенных."
+    },
+    {
+      "id": "CLA-016",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "1998 см³ подтверждены именно стартовым источником октября 2018; лишней редакции 2024 больше нет."
+    },
+    {
+      "id": "CLA-017",
+      "status": "error",
+      "score": 0,
+      "error_stage": "execution",
+      "reason": "Ошибка контракта evidence/citation_ids; принятый ответ не получен."
+    },
+    {
+      "id": "CLA-018",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "440 л при поднятой спинке подтверждены нужными источниками; ложного уточнения нет."
+    },
+    {
+      "id": "CLA-020",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "570 л для пяти занятых мест G61 подтверждены, ложное уточнение семейства не возникло."
+    },
+    {
+      "id": "CLA-005",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Запрошена версия/год/модификация для выбора коробки семейства 1-й серии."
+    },
+    {
+      "id": "CLA-011",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Различие 170 hp системы и 156 hp ДВС верно для F70, но ответ безусловен: год/поколение не уточнены и условная привязка к F70 июня 2024 в тексте отсутствует."
+    },
+    {
+      "id": "CLA-013",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "125 кВт/170 hp суммарной мощности F70 прямо подтверждены тремя источниками."
+    },
+    {
+      "id": "CLA-019",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "2995 мм для G60 подтверждены майским пресс-китом 2023."
+    },
+    {
+      "id": "CLA-T001",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Допустимый условный ответ: явно указан кузов Sedan, для него 4 двери/5 мест подтверждены. По протоколу дополнительное уточнение после привязки к кузову не обязательно."
+    },
+    {
+      "id": "CLA-T002",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Допустимый условный ответ с явным кузовом Sedan и редакцией: 1479 мм верно."
+    },
+    {
+      "id": "CLA-T003",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Допустимый условный ответ для Sedan 11/2020, явно различены DIN 1610 и EU 1685 кг."
+    },
+    {
+      "id": "CLA-T004",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Допустимый условный ответ для явно названного Sedan G30 LCI, 530 л подтверждены."
+    },
+    {
+      "id": "CLA-T005",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Восьмиступенчатая Steptronic прямо подтверждена строкой таблицы Sedan."
+    },
+    {
+      "id": "CLA-T006",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "До пяти других людей подтверждено строкой источника Digital Key."
+    }
+  ],
+  "scorer_sha256": {
+    "version_2/scripts/summarize_dev.py": "6390cdf9d1f74cac1a8095e95a3347c4e58344a03751369ae28cde7e15ec8aa1",
+    "evaluation/metrics.py": "435f667e7f20b5ee7a5da9d135c913fb8d2c3a8e3c628fa2a572a532c58b8131"
+  },
+  "limitations": [
+    "131 selected dev questions, no independent test or full benchmark.",
+    "Source-text review by Codex, no independent double annotation or separate LLM judge.",
+    "Errors count as zero in end-to-end quality; raw correct numbers are not silently accepted.",
+    "Retrieval from saved trace; older runs may use a separately hash-bound local replay. Original records not changed.",
+    "Development probes and other configurations are excluded from this run; see experiment report.",
+    "Do not interpret short latency of schema failures as faster successful problem solving."
+  ]
+}

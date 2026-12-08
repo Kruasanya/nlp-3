@@ -1,0 +1,46 @@
+{
+  "variant": "rag_vector_v1",
+  "purpose": "diagnostic_dev_only",
+  "config": {
+    "ollama_url": "http://127.0.0.1:11434",
+    "embedding_model": "bge-m3:latest",
+    "answer_model": "qwen3:8b",
+    "chunks_path": "data/processed/chunks.jsonl",
+    "index_dir": "indexes/vector",
+    "embedding_batch_size": 16,
+    "retrieval_k": 5,
+    "num_ctx": 8192,
+    "num_predict": 768,
+    "temperature": 0,
+    "seed": 42,
+    "request_timeout_seconds": 300
+  },
+  "models": {
+    "qwen3:8b": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "bge-m3:latest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+  },
+  "selection_sha256": "5307353fca90d5906ffa88ad36c49e914eb7af7585e6c65962b0d13cfb8abddb",
+  "dev_lock_sha256": "3ec3f14a2f0696616bb04caa12d656283f9fbb064c0bf75e4181aef3fd7a2339",
+  "code_sha256": {
+    "bmw_qa/__init__.py": "8bbc2f00b0dc00a8ecb5356bf871d208259b285ca102b744a5ddf38bdb1e3e95",
+    "bmw_qa/__main__.py": "5526a3457dcd8f97bf1eaca38a3bcb931d01e550d93a4d0c20f211114e841c9a",
+    "bmw_qa/assistant.py": "0fa0a453e059efebce7753dca26f3efbf2281ee312598340ab72db3941462cda",
+    "bmw_qa/config.py": "d2a1f30e6c3539f6289b2aaf536731731913cc0cb5f257d0cb64abb2de8a459a",
+    "bmw_qa/ollama_client.py": "f86c3c6c62045f3fe09e1810f662348d796fab712a9756ecc064673fe3fd0718",
+    "bmw_qa/vector_index.py": "46f6f2be76a171e1dd0d294aea4e83a1cbbdfac4c71cd2c45d51113815824988",
+    "scripts/run_pilot.py": "9722c593df5c21217dbe45d42188542dd3f19717c965463b1577a46b95d83d0b"
+  },
+  "index": {
+    "schema_version": 1,
+    "created_at": "2026-12-02T13:59:41.960535+00:00",
+    "corpus_path": "data/processed/chunks.jsonl",
+    "corpus_sha256": "6f88877af061a48783e5e7008deec69ee5d65d517163fe02e8e6fe5a9e4c27d6",
+    "embedding_model": "bge-m3:latest",
+    "embedding_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "document_template_version": 1,
+    "rows": 557,
+    "dimensions": 1024,
+    "vectors_sha256": "3a9a4c33ea137deda77e3a4a2e694017d13dd38cbbd5ac2ecd9446276459de22",
+    "chunks_sha256": "6f88877af061a48783e5e7008deec69ee5d65d517163fe02e8e6fe5a9e4c27d6"
+  }
+}

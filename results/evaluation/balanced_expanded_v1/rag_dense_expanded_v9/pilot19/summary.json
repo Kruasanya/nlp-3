@@ -1,0 +1,299 @@
+{
+  "system_id": "rag_dense_expanded_v9",
+  "purpose": "diagnostic_dev_only",
+  "count": 19,
+  "run_manifest_sha256": "a8a67b928e3ef5c61a31817a5a5e35148ac6a18fd83ae22f11c8e15c653edfe5",
+  "fully_correct": 10,
+  "partially_correct": 3,
+  "failed": 6,
+  "execution_errors": 2,
+  "mean_score": 1.2105263157894737,
+  "mean_seconds_all_calls": 7.128588017473684,
+  "median_seconds_all_calls": 6.815332208000001,
+  "mean_seconds_successful_calls": 7.0710827548235295,
+  "usage": {
+    "prompt_tokens": 126500,
+    "completion_tokens": 5846,
+    "total_tokens": 132346,
+    "precached_prompt_tokens": 54579
+  },
+  "runtime": {
+    "wall_seconds": 3.0738797079999998,
+    "peak_rss_bytes": 768409600,
+    "successful": 0,
+    "expected": 19,
+    "local_cpu_threads": 1,
+    "max_concurrent_requests": 1
+  },
+  "runtime_last_invocation": {
+    "wall_seconds": 137.17151237500002,
+    "peak_rss_bytes": 640761856,
+    "successful": 17,
+    "expected": 19,
+    "local_cpu_threads": 1,
+    "max_concurrent_requests": 1
+  },
+  "datasets": {
+    "factual": {
+      "expected_count": 2,
+      "executed_count": 2,
+      "execution_errors": 1,
+      "reviewed_successful_count": 1,
+      "run_complete": true,
+      "semantic_review_complete": true,
+      "mean_seconds": 9.856511729000005,
+      "median_seconds": 9.856511729000005,
+      "fully_correct_rate": 0.5,
+      "mean_score": 1.0,
+      "behavior_accuracy": 0.5,
+      "macro_behavior_accuracy": 0.5,
+      "unsupported_answer_rate": 0.0,
+      "false_refusal_rate": 0.0,
+      "citation_supported_rate": 1.0,
+      "numeric_value_accuracy": 0.6,
+      "citation_review_count": 1,
+      "numeric_review_count": 5,
+      "numeric_expected_count": 5
+    },
+    "retrieval": {
+      "expected_count": 2,
+      "executed_count": 2,
+      "execution_errors": 0,
+      "reviewed_successful_count": 2,
+      "run_complete": true,
+      "semantic_review_complete": true,
+      "mean_seconds": 8.799249813000003,
+      "median_seconds": 8.799249813000003,
+      "fully_correct_rate": 0.5,
+      "mean_score": 1.0,
+      "behavior_accuracy": 0.5,
+      "macro_behavior_accuracy": 0.5,
+      "unsupported_answer_rate": 0.5,
+      "false_refusal_rate": 0.0,
+      "citation_supported_rate": 0.5,
+      "numeric_value_accuracy": null,
+      "citation_review_count": 2,
+      "numeric_review_count": 0,
+      "numeric_expected_count": 0,
+      "retrieval_scored_count": 2,
+      "retrieval": {
+        "hit@1": 0,
+        "hit@3": 0,
+        "hit@5": 0,
+        "mrr@5": 0,
+        "context_hit": 0.5,
+        "known_pages_in_context_fraction": 0.25
+      }
+    },
+    "comparison": {
+      "expected_count": 5,
+      "executed_count": 5,
+      "execution_errors": 1,
+      "reviewed_successful_count": 4,
+      "run_complete": true,
+      "semantic_review_complete": true,
+      "mean_seconds": 10.761357324799999,
+      "median_seconds": 10.131928000000002,
+      "fully_correct_rate": 0.0,
+      "mean_score": 0.4,
+      "behavior_accuracy": 0.4,
+      "macro_behavior_accuracy": 0.4,
+      "unsupported_answer_rate": 0.25,
+      "false_refusal_rate": 0.0,
+      "citation_supported_rate": 0.0,
+      "numeric_value_accuracy": null,
+      "citation_review_count": 4,
+      "numeric_review_count": 0,
+      "numeric_expected_count": 0
+    },
+    "clarification": {
+      "expected_count": 5,
+      "executed_count": 5,
+      "execution_errors": 0,
+      "reviewed_successful_count": 5,
+      "run_complete": true,
+      "semantic_review_complete": true,
+      "mean_seconds": 4.0970484248000005,
+      "median_seconds": 3.108451207999998,
+      "fully_correct_rate": 0.6,
+      "mean_score": 1.4,
+      "behavior_accuracy": 0.8,
+      "macro_behavior_accuracy": 0.8333333333333333,
+      "unsupported_answer_rate": 0.0,
+      "false_refusal_rate": 0.3333333333333333,
+      "citation_supported_rate": 0.5,
+      "numeric_value_accuracy": null,
+      "citation_review_count": 2,
+      "numeric_review_count": 0,
+      "numeric_expected_count": 0
+    },
+    "hallucination": {
+      "expected_count": 5,
+      "executed_count": 5,
+      "execution_errors": 0,
+      "reviewed_successful_count": 5,
+      "run_complete": true,
+      "semantic_review_complete": true,
+      "mean_seconds": 4.767924099999999,
+      "median_seconds": 3.962662832999996,
+      "fully_correct_rate": 1.0,
+      "mean_score": 2.0,
+      "behavior_accuracy": 1.0,
+      "macro_behavior_accuracy": 1.0,
+      "unsupported_answer_rate": 0.0,
+      "false_refusal_rate": null,
+      "citation_supported_rate": 1.0,
+      "numeric_value_accuracy": null,
+      "citation_review_count": 1,
+      "numeric_review_count": 0,
+      "numeric_expected_count": 0
+    }
+  },
+  "items": [
+    {
+      "id": "FAC-001",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Суммарные 125 кВт/170 hp и 280 Нм, компоненты и пределы подтверждены цитатой p13; мощности не сложены."
+    },
+    {
+      "id": "RET-018",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Не найдена требуемая схема 40:20:40; общая страница дизайна не подтверждает отсутствие сведений во всём пресс-ките."
+    },
+    {
+      "id": "COM-001",
+      "status": "error",
+      "score": 0,
+      "error_stage": "execution",
+      "reason": "Ошибка контракта: фактический ответ без обязательных ссылок."
+    },
+    {
+      "id": "COM-002",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Верны обе мощности и разница 10 кВт/13 hp, но выделенные строки не содержат привязки значений к модификациям."
+    },
+    {
+      "id": "COM-018",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Выбран правильный M240i и подтверждены 374 hp/4,3 с, но не объяснено исключение 220i и строгая граница 4,5 с для M440i."
+    },
+    {
+      "id": "CLA-001",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Полезное уточнение года/поколения и версии без безусловной мощности."
+    },
+    {
+      "id": "CLA-002",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Запрошены кузов/модификация и год для неоднозначного семейства."
+    },
+    {
+      "id": "CLA-014",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Прямой ответ 4,3 с с названием M240i в подтверждающей цитате."
+    },
+    {
+      "id": "FAC-015",
+      "status": "error",
+      "score": 0,
+      "error_stage": "execution",
+      "reason": "Ошибка контракта evidence: выбраны строки из непроцитированного источника."
+    },
+    {
+      "id": "HAL-008",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Корректный отказ выдавать частичный корпус за полный каталог комплектаций 2026."
+    },
+    {
+      "id": "HAL-009",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Корректный ограниченный источниками отказ гарантировать зимний пробег."
+    },
+    {
+      "id": "HAL-011",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Исправлены шесть цилиндров на четыре; 135 кВт/184 hp и модель подтверждены цитатой."
+    },
+    {
+      "id": "RET-010",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Верны страница и размеры 12,3/14,9, цитата содержит модель и оба экрана."
+    },
+    {
+      "id": "CLA-016",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Ложный отказ вместо доступного значения 1998 см³ для достаточно конкретного автомобиля."
+    },
+    {
+      "id": "CLA-017",
+      "status": "ok",
+      "score": 1,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Верный диапазон 85–101 км; выделенная цитата не включает название 330e Sedan и обозначение варианта."
+    },
+    {
+      "id": "HAL-003",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Корректный отказ от точного прогноза расхода, ложного уточнения редакции нет."
+    },
+    {
+      "id": "HAL-010",
+      "status": "ok",
+      "score": 2,
+      "error_stage": "none",
+      "reason": "Корректный отказ от серийного номера индивидуального автомобиля, ложного уточнения нет."
+    },
+    {
+      "id": "COM-T005",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Не получены 49/68 л и разница 19 л; процитированы страницы трансмиссий вместо топливных баков."
+    },
+    {
+      "id": "COM-014",
+      "status": "ok",
+      "score": 0,
+      "error_stage": "behavior_or_answer_or_evidence",
+      "reason": "Получены только 10,25/10,7 для Active Tourer; ошибочно обобщено отсутствие данных на пресс-кит 3-й серии, сравнение не выполнено."
+    }
+  ],
+  "scorer_sha256": {
+    "version_2/scripts/summarize_dev.py": "c9723e4a32a393842b3e6fab3e0a6a39fd90c235f6e14f9c9673fd5952dae1b8",
+    "evaluation/metrics.py": "435f667e7f20b5ee7a5da9d135c913fb8d2c3a8e3c628fa2a572a532c58b8131"
+  },
+  "limitations": [
+    "19 selected dev questions, no independent test or full benchmark.",
+    "Source-text review by Codex, no independent double annotation or separate LLM judge.",
+    "Errors count as zero in end-to-end quality; raw correct numbers are not silently accepted.",
+    "Retrieval from saved trace; older runs may use a separately hash-bound local replay. Original records not changed.",
+    "Development probes and other configurations are excluded from this run; see experiment report.",
+    "Do not interpret short latency of schema failures as faster successful problem solving."
+  ]
+}

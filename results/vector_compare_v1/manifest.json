@@ -1,0 +1,69 @@
+{
+  "system_id": "rag_vector_v1",
+  "split": "dev",
+  "benchmark": "balanced_v1",
+  "benchmark_manifest_sha256": "2ba1225d16d39aac63bac8c2bb12391ea4f89a28ed8bd3054efab48c62bfcafe",
+  "protocol_sha256": "bb554d54488337a1cc1281fe5cc70c72455abd8231c77cd64306624703fe1687",
+  "config": {
+    "ollama_url": "http://127.0.0.1:11434",
+    "embedding_model": "bge-m3:latest",
+    "answer_model": "qwen3:8b",
+    "chunks_path": "data/processed/chunks.jsonl",
+    "index_dir": "indexes/vector",
+    "embedding_batch_size": 16,
+    "retrieval_k": 5,
+    "num_ctx": 8192,
+    "num_predict": 768,
+    "temperature": 0,
+    "seed": 42,
+    "request_timeout_seconds": 300
+  },
+  "config_sha256": "a92d06221b0574b00d18c4faa7646d78e63ab0d6ff30e4dff3335a30180dcedb",
+  "implementation_sha256": {
+    "bmw_qa/__init__.py": "8bbc2f00b0dc00a8ecb5356bf871d208259b285ca102b744a5ddf38bdb1e3e95",
+    "bmw_qa/__main__.py": "5526a3457dcd8f97bf1eaca38a3bcb931d01e550d93a4d0c20f211114e841c9a",
+    "bmw_qa/assistant.py": "0fa0a453e059efebce7753dca26f3efbf2281ee312598340ab72db3941462cda",
+    "bmw_qa/config.py": "d2a1f30e6c3539f6289b2aaf536731731913cc0cb5f257d0cb64abb2de8a459a",
+    "bmw_qa/ollama_client.py": "f86c3c6c62045f3fe09e1810f662348d796fab712a9756ecc064673fe3fd0718",
+    "bmw_qa/vector_index.py": "46f6f2be76a171e1dd0d294aea4e83a1cbbdfac4c71cd2c45d51113815824988",
+    "evaluation/__init__.py": "9d72ca6e490a739c0e46bce9067ba8cd99add1bf104d3def551a7aa8f19bd838",
+    "evaluation/metrics.py": "435f667e7f20b5ee7a5da9d135c913fb8d2c3a8e3c628fa2a572a532c58b8131",
+    "evaluation/runner.py": "95932c982301b09e32d4705606e969f9c48e34738677074c93a94d0589c1a4d0",
+    "rag_improved/__init__.py": "be6e79358f498a0cde656d5c9e54cbd17060b225984822252681700f4a382626",
+    "rag_improved/assistant.py": "e5e1bc87b03d5a0e0482a1b9cebe85e97fc2ec363ac59f961dde7c3a75a14ef4",
+    "scripts/run_evaluation.py": "9d3012bef45bd4e36d6d51a14b5f7fdbeec74eb16a9054fabd90579b5bfa6152"
+  },
+  "selected_ids": [
+    "FAC-005",
+    "FAC-015",
+    "RET-010",
+    "RET-018",
+    "HAL-009",
+    "HAL-011",
+    "COM-002",
+    "COM-018",
+    "CLA-002",
+    "CLA-014"
+  ],
+  "answer_protocol": "independent question only; references and expected behavior hidden",
+  "models": {
+    "answer": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "embedding": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+  },
+  "index": {
+    "schema_version": 1,
+    "created_at": "2026-12-02T13:59:41.960535+00:00",
+    "corpus_path": "data/processed/chunks.jsonl",
+    "corpus_sha256": "6f88877af061a48783e5e7008deec69ee5d65d517163fe02e8e6fe5a9e4c27d6",
+    "embedding_model": "bge-m3:latest",
+    "embedding_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "document_template_version": 1,
+    "rows": 557,
+    "dimensions": 1024,
+    "vectors_sha256": "3a9a4c33ea137deda77e3a4a2e694017d13dd38cbbd5ac2ecd9446276459de22",
+    "chunks_sha256": "6f88877af061a48783e5e7008deec69ee5d65d517163fe02e8e6fe5a9e4c27d6"
+  },
+  "ollama_version": {
+    "version": "0.40.19"
+  }
+}

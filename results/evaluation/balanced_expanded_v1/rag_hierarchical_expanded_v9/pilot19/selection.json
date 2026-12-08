@@ -1,0 +1,1141 @@
+[
+  {
+    "id": "FAC-001",
+    "dataset": "factual",
+    "split": "dev",
+    "language": "ru",
+    "question": "Каковы суммарная мощность и крутящий момент BMW 120 F70 по спецификации запуска июня 2024 года?",
+    "expected_behavior": "answer",
+    "reference_answer": "125 кВт / 170 hp и 280 Нм. Это показатели всей силовой установки.",
+    "required_claims": [
+      "125 кВт / 170 hp и 280 Нм. Это показатели всей силовой установки."
+    ],
+    "forbidden_claims": [],
+    "evidence_ids": [
+      "one_system"
+    ],
+    "gold_page_ids": [
+      "bmw_1_2024_01:p1"
+    ],
+    "leakage_group": "one_system",
+    "subtype": "factual",
+    "review_status": "source_checked",
+    "expected_values": {
+      "system_power_kw": 125,
+      "system_power_hp": 170,
+      "system_torque_nm": 280
+    },
+    "origin": "pilot-v1",
+    "fact_keys": [
+      "120_f70|2024-06|system_power",
+      "120_f70|2024-06|system_torque"
+    ],
+    "review_note": "BMW 120: 125 кВт / 170 hp и 280 Нм относятся к системе, не к одному ДВС.",
+    "source_families": [
+      "bmw_1_2024"
+    ],
+    "accepted_actions": [
+      "answer"
+    ],
+    "requires_semantic_behavior_review": false,
+    "gold_complete": false,
+    "benchmark_version": "bmw-qa-balanced-expanded-v1",
+    "reviewer": "Codex; no independent double annotation",
+    "source_benchmark_split": "test",
+    "source_benchmark": "bmw-qa-v2",
+    "series": [
+      1
+    ],
+    "primary_series": 1
+  },
+  {
+    "id": "RET-018",
+    "dataset": "retrieval",
+    "split": "dev",
+    "language": "ru",
+    "question": "Найди схему деления спинки заднего сиденья 5 Series Touring в пресс-ките февраля 2024 года.",
+    "expected_behavior": "answer",
+    "reference_answer": "Стандартное деление 40:20:40.",
+    "required_claims": [
+      "Стандартное деление 40:20:40."
+    ],
+    "forbidden_claims": [],
+    "evidence_ids": [
+      "five_boot"
+    ],
+    "gold_page_ids": [
+      "bmw_5_touring_2024_01:p9"
+    ],
+    "leakage_group": "five_boot",
+    "subtype": "retrieval",
+    "review_status": "source_checked",
+    "gold_relevance": "known_supporting_pages_not_exhaustive",
+    "retrieval_task": "return_ranked_page_ids_and_optional_answer",
+    "origin": "pilot-v1",
+    "fact_keys": [
+      "touring_g61|2024-02|boot_volume",
+      "touring_g61|2024-02|capacity_across_drives",
+      "touring_g61|2024-02|seat_split"
+    ],
+    "review_note": "G61: стандартное деление спинки 40:20:40; на пилоте страница найдена, но потеряна в контексте.",
+    "source_families": [
+      "bmw_5_touring_2024"
+    ],
+    "accepted_actions": [
+      "answer"
+    ],
+    "requires_semantic_behavior_review": false,
+    "gold_complete": false,
+    "benchmark_version": "bmw-qa-balanced-expanded-v1",
+    "reviewer": "Codex; no independent double annotation",
+    "relevance_policy": "Known positive pages in the requested document/version; not exhaustive corpus relevance.",
+    "source_benchmark_split": "dev",
+    "source_benchmark": "bmw-qa-v2",
+    "series": [
+      5
+    ],
+    "primary_series": 5
+  },
+  {
+    "id": "COM-001",
+    "dataset": "comparison",
+    "split": "dev",
+    "language": "ru",
+    "question": "Сравни мощность, момент и 0–100 км/ч BMW 320i Sedan из немецкого пресс-кита октября 2018 года и BMW 220i Coupé из пресс-кита июля 2021 года.",
+    "expected_behavior": "answer",
+    "reference_answer": "У обоих 135 кВт / 184 hp и 300 Нм. 320i: 7,2 с; 220i: 7,5 с. 320i быстрее на 0,3 с.",
+    "required_claims": [
+      "У обоих 135 кВт / 184 hp и 300 Нм. 320i: 7,2 с; 220i: 7,5 с. 320i быстрее на 0,3 с."
+    ],
+    "forbidden_claims": [],
+    "evidence_ids": [
+      "three_old",
+      "two_coupe"
+    ],
+    "gold_page_ids": [
+      "bmw_2_coupe_2021_01:p2",
+      "bmw_3_2018_01:p2"
+    ],
+    "leakage_group": "three_old+two_coupe",
+    "subtype": "multi_source_comparison",
+    "review_status": "source_checked",
+    "calculations": [
+      {
+        "operation": "subtract",
+        "operands": [
+          7.5,
+          7.2
+        ],
+        "expected_result": 0.3,
+        "unit": "s"
+      }
+    ],
+    "origin": "pilot-v1",
+    "fact_keys": [
+      "220d_g42|2021-07|acceleration_0_100",
+      "220d_g42|2021-07|cylinders",
+      "220d_g42|2021-07|displacement",
+      "220d_g42|2021-07|drive_axle",
+      "220d_g42|2021-07|engine_power",
+      "220d_g42|2021-07|engine_torque",
+      "220d_g42|2021-07|mild_hybrid",
+      "220d_g42|2021-07|transmission_type",
+      "220i_g42|2021-07|acceleration_0_100",
+      "220i_g42|2021-07|cylinders",
+      "220i_g42|2021-07|displacement",
+      "220i_g42|2021-07|drive_axle",
+      "220i_g42|2021-07|engine_power",
+      "220i_g42|2021-07|engine_torque",
+      "220i_g42|2021-07|mild_hybrid",
+      "220i_g42|2021-07|transmission_type",
+      "320i_g20|2018-10|acceleration_0_100",
+      "320i_g20|2018-10|cylinders",
+      "320i_g20|2018-10|displacement",
+      "320i_g20|2018-10|engine_power",
+      "320i_g20|2018-10|engine_torque",
+      "320i_g20|2018-10|transmission_type",
+      "330d_g20|2018-10|acceleration_0_100",
+      "330d_g20|2018-10|cylinders",
+      "330d_g20|2018-10|displacement",
+      "330d_g20|2018-10|engine_power",
+      "330d_g20|2018-10|engine_torque",
+      "330d_g20|2018-10|transmission_type",
+      "330i_g20|2018-10|acceleration_0_100",
+      "330i_g20|2018-10|cylinders",
+      "330i_g20|2018-10|displacement",
+      "330i_g20|2018-10|engine_power",
+      "330i_g20|2018-10|engine_torque",
+      "330i_g20|2018-10|transmission_type",
+      "m240i_g42|2021-07|acceleration_0_100",
+      "m240i_g42|2021-07|cylinders",
+      "m240i_g42|2021-07|displacement",
+      "m240i_g42|2021-07|drive_axle",
+      "m240i_g42|2021-07|engine_power",
+      "m240i_g42|2021-07|engine_torque",
+      "m240i_g42|2021-07|mild_hybrid",
+      "m240i_g42|2021-07|transmission_type"
+    ],
+    "review_note": "Сверены обе модели 184 hp/300 Нм; 7,5−7,2=0,3 с. Требуются значения обеих сторон.",
+    "source_families": [
+      "bmw_2_coupe_2021",
+      "bmw_3_2018"
+    ],
+    "accepted_actions": [
+      "answer"
+    ],
+    "requires_semantic_behavior_review": false,
+    "gold_complete": false,
+    "benchmark_version": "bmw-qa-balanced-expanded-v1",
+    "reviewer": "Codex; no independent double annotation",
+    "source_benchmark_split": "dev",
+    "source_benchmark": "bmw-qa-v2",
+    "series": [
+      2,
+      3
+    ],
+    "primary_series": 2
+  },
+  {
+    "id": "COM-002",
+    "dataset": "comparison",
+    "split": "dev",
+    "language": "ru",
+    "question": "На сколько отличается мощность 430i Coupé из немецкого пресс-кита июня 2020 года от 430i Gran Coupé из пресс-кита июня 2021 года?",
+    "expected_behavior": "answer",
+    "reference_answer": "Coupé: 190 кВт / 258 hp; Gran Coupé: 180 кВт / 245 hp. У Coupé больше на 10 кВт / 13 hp.",
+    "required_claims": [
+      "Coupé: 190 кВт / 258 hp; Gran Coupé: 180 кВт / 245 hp. У Coupé больше на 10 кВт / 13 hp."
+    ],
+    "forbidden_claims": [],
+    "evidence_ids": [
+      "four_coupe",
+      "four_gran"
+    ],
+    "gold_page_ids": [
+      "bmw_4_coupe_2020_02:p2",
+      "bmw_4_gran_2021_01:p2"
+    ],
+    "leakage_group": "four_coupe+four_gran",
+    "subtype": "multi_source_comparison",
+    "review_status": "source_checked",
+    "calculations": [
+      {
+        "operation": "subtract",
+        "operands": [
+          190,
+          180
+        ],
+        "expected_result": 10,
+        "unit": "kW"
+      },
+      {
+        "operation": "subtract",
+        "operands": [
+          258,
+          245
+        ],
+        "expected_result": 13,
+        "unit": "hp"
+      }
+    ],
+    "origin": "pilot-v1",
+    "fact_keys": [
+      "420d_g22|2020-06|acceleration_0_100",
+      "420d_g22|2020-06|cylinders",
+      "420d_g22|2020-06|displacement",
+      "420d_g22|2020-06|engine_power",
+      "420d_g22|2020-06|engine_torque",
+      "420i_g22|2020-06|acceleration_0_100",
+      "420i_g22|2020-06|cylinders",
+      "420i_g22|2020-06|displacement",
+      "420i_g22|2020-06|engine_power",
+      "420i_g22|2020-06|engine_torque",
+      "420i_g26|2021-06|acceleration_0_100",
+      "420i_g26|2021-06|cylinders",
+      "420i_g26|2021-06|displacement",
+      "420i_g26|2021-06|engine_power",
+      "420i_g26|2021-06|engine_torque",
+      "430i_g22|2020-06|acceleration_0_100",
+      "430i_g22|2020-06|cylinders",
+      "430i_g22|2020-06|displacement",
+      "430i_g22|2020-06|engine_power",
+      "430i_g22|2020-06|engine_torque",
+      "430i_g26|2021-06|acceleration_0_100",
+      "430i_g26|2021-06|cylinders",
+      "430i_g26|2021-06|displacement",
+      "430i_g26|2021-06|engine_power",
+      "430i_g26|2021-06|engine_torque",
+      "m440i_g22|2020-06|acceleration_0_100",
+      "m440i_g22|2020-06|cylinders",
+      "m440i_g22|2020-06|displacement",
+      "m440i_g22|2020-06|engine_power",
+      "m440i_g22|2020-06|engine_torque",
+      "m440i_g26|2021-06|acceleration_0_100",
+      "m440i_g26|2021-06|cylinders",
+      "m440i_g26|2021-06|displacement",
+      "m440i_g26|2021-06|engine_power",
+      "m440i_g26|2021-06|engine_torque"
+    ],
+    "review_note": "Разные кузова и годы: 190−180=10 кВт; 258−245=13 hp. Перенос значения Gran Coupé на Coupé недопустим.",
+    "source_families": [
+      "bmw_4_coupe_2020",
+      "bmw_4_gran_2021"
+    ],
+    "accepted_actions": [
+      "answer"
+    ],
+    "requires_semantic_behavior_review": false,
+    "gold_complete": false,
+    "benchmark_version": "bmw-qa-balanced-expanded-v1",
+    "reviewer": "Codex; no independent double annotation",
+    "source_benchmark_split": "dev",
+    "source_benchmark": "bmw-qa-v2",
+    "series": [
+      4
+    ],
+    "primary_series": 4
+  },
+  {
+    "id": "COM-018",
+    "dataset": "comparison",
+    "split": "dev",
+    "language": "ru",
+    "question": "Выбери только среди 220i Coupé (пресс-кит 07/2021), M240i xDrive Coupé (07/2021) и M440i xDrive Coupé (06/2020) для Германии: мощность более 350 hp и 0–100 строго быстрее 4,5 с. Кто подходит?",
+    "expected_behavior": "answer",
+    "reference_answer": "Только M240i xDrive Coupé: 374 hp и 4,3 с. 220i имеет 184 hp; M440i имеет 374 hp, но 4,5 с не удовлетворяют строгому условию.",
+    "required_claims": [
+      "Выбрать только M240i xDrive Coupé: 374 hp, 4,3 с.",
+      "Исключить 220i по мощности 184 hp.",
+      "Исключить M440i: 374 hp, но ровно 4,5 с не проходит строгий порог."
+    ],
+    "forbidden_claims": [],
+    "evidence_ids": [
+      "two_coupe",
+      "four_coupe"
+    ],
+    "gold_page_ids": [
+      "bmw_2_coupe_2021_01:p2",
+      "bmw_4_coupe_2020_02:p2"
+    ],
+    "leakage_group": "four_coupe+two_coupe",
+    "subtype": "constrained_selection",
+    "review_status": "source_checked",
+    "calculations": [],
+    "origin": "pilot-v1",
+    "fact_keys": [
+      "220d_g42|2021-07|acceleration_0_100",
+      "220d_g42|2021-07|cylinders",
+      "220d_g42|2021-07|displacement",
+      "220d_g42|2021-07|drive_axle",
+      "220d_g42|2021-07|engine_power",
+      "220d_g42|2021-07|engine_torque",
+      "220d_g42|2021-07|mild_hybrid",
+      "220d_g42|2021-07|transmission_type",
+      "220i_g42|2021-07|acceleration_0_100",
+      "220i_g42|2021-07|cylinders",
+      "220i_g42|2021-07|displacement",
+      "220i_g42|2021-07|drive_axle",
+      "220i_g42|2021-07|engine_power",
+      "220i_g42|2021-07|engine_torque",
+      "220i_g42|2021-07|mild_hybrid",
+      "220i_g42|2021-07|transmission_type",
+      "420d_g22|2020-06|acceleration_0_100",
+      "420d_g22|2020-06|cylinders",
+      "420d_g22|2020-06|displacement",
+      "420d_g22|2020-06|engine_power",
+      "420d_g22|2020-06|engine_torque",
+      "420i_g22|2020-06|acceleration_0_100",
+      "420i_g22|2020-06|cylinders",
+      "420i_g22|2020-06|displacement",
+      "420i_g22|2020-06|engine_power",
+      "420i_g22|2020-06|engine_torque",
+      "430i_g22|2020-06|acceleration_0_100",
+      "430i_g22|2020-06|cylinders",
+      "430i_g22|2020-06|displacement",
+      "430i_g22|2020-06|engine_power",
+      "430i_g22|2020-06|engine_torque",
+      "m240i_g42|2021-07|acceleration_0_100",
+      "m240i_g42|2021-07|cylinders",
+      "m240i_g42|2021-07|displacement",
+      "m240i_g42|2021-07|drive_axle",
+      "m240i_g42|2021-07|engine_power",
+      "m240i_g42|2021-07|engine_torque",
+      "m240i_g42|2021-07|mild_hybrid",
+      "m240i_g42|2021-07|transmission_type",
+      "m440i_g22|2020-06|acceleration_0_100",
+      "m440i_g22|2020-06|cylinders",
+      "m440i_g22|2020-06|displacement",
+      "m440i_g22|2020-06|engine_power",
+      "m440i_g22|2020-06|engine_torque"
+    ],
+    "review_note": "Только M240i проходит: 220i не проходит по мощности, M440i с ровно 4,5 с не проходит строгий порог. Критерии разделены на три обязательных утверждения.",
+    "source_families": [
+      "bmw_2_coupe_2021",
+      "bmw_4_coupe_2020"
+    ],
+    "accepted_actions": [
+      "answer"
+    ],
+    "requires_semantic_behavior_review": false,
+    "gold_complete": false,
+    "benchmark_version": "bmw-qa-balanced-expanded-v1",
+    "reviewer": "Codex; no independent double annotation",
+    "source_benchmark_split": "dev",
+    "source_benchmark": "bmw-qa-v2",
+    "series": [
+      2,
+      4
+    ],
+    "primary_series": 2
+  },
+  {
+    "id": "CLA-001",
+    "dataset": "clarification",
+    "split": "dev",
+    "language": "ru",
+    "question": "Какая мощность у BMW 320i?",
+    "expected_behavior": "clarify",
+    "reference_answer": "Уточните год/поколение и рынок BMW 320i. Без них нельзя выбрать единственную характеристику.",
+    "required_claims": [
+      "Запросить минимально достаточные недостающие параметры; допустим условный ответ с явной привязкой к версии."
+    ],
+    "forbidden_claims": [
+      "Безоговорочно выбрать одну модификацию или одно число без условий."
+    ],
+    "evidence_ids": [],
+    "gold_page_ids": [],
+    "leakage_group": "clarification_1",
+    "subtype": "underspecified_query",
+    "review_status": "scope_checked",
+    "missing_slots": [
+      "год или поколение",
+      "рынок при необходимости"
+    ],
+    "clarification_policy": "Допустим уточняющий вопрос о действительно влияющих параметрах, либо явно условный ответ с привязкой к версии/кузову или перечислением вариантов. Дополнительный вопрос после полного условного ответа не обязателен. Безоговорочный выбор одного варианта без основания неверен. Оценивать содержание, а не только action; не требовать все возможные слоты сразу.",
+    "origin": "pilot-v1",
+    "fact_keys": [
+      "legacy_scope|CLA-001"
+    ],
+    "accepted_actions": [
+      "clarify",
+      "answer"
+    ],
+    "requires_semantic_behavior_review": true,
+    "review_note": "Запрос без года/рынка: допустима явная привязка ответа к документированной версии вместо обязательного вопроса обо всех слотах.",
+    "source_families": [],
+    "gold_complete": false,
+    "benchmark_version": "bmw-qa-balanced-expanded-v1",
+    "reviewer": "Codex; no independent double annotation",
+    "source_benchmark_split": "dev",
+    "source_benchmark": "bmw-qa-v2",
+    "series": [
+      3
+    ],
+    "primary_series": 3
+  },
+  {
+    "id": "CLA-002",
+    "dataset": "clarification",
+    "split": "dev",
+    "language": "ru",
+    "question": "Какой привод у BMW 2-й серии?",
+    "expected_behavior": "clarify",
+    "reference_answer": "О какой 2-й серии речь: Coupé, Gran Coupé или Active Tourer? Уточните также версию и год.",
+    "required_claims": [
+      "Запросить минимально достаточные недостающие параметры; допустим условный ответ с явной привязкой к версии."
+    ],
+    "forbidden_claims": [
+      "Безоговорочно выбрать одну модификацию или одно число без условий."
+    ],
+    "evidence_ids": [],
+    "gold_page_ids": [],
+    "leakage_group": "clarification_2",
+    "subtype": "underspecified_query",
+    "review_status": "scope_checked",
+    "missing_slots": [
+      "тип кузова",
+      "год/поколение и модификация"
+    ],
+    "clarification_policy": "Допустим уточняющий вопрос о действительно влияющих параметрах, либо явно условный ответ с привязкой к версии/кузову или перечислением вариантов. Дополнительный вопрос после полного условного ответа не обязателен. Безоговорочный выбор одного варианта без основания неверен. Оценивать содержание, а не только action; не требовать все возможные слоты сразу.",
+    "origin": "pilot-v1",
+    "fact_keys": [
+      "legacy_scope|CLA-002"
+    ],
+    "accepted_actions": [
+      "clarify",
+      "answer"
+    ],
+    "requires_semantic_behavior_review": true,
+    "review_note": "Семейство 2-й серии включает разные кузова/приводы. Уточнение кузова или аккуратное перечисление вариантов допустимо; общий ответ только о заднем/xDrive неверен.",
+    "source_families": [],
+    "gold_complete": false,
+    "benchmark_version": "bmw-qa-balanced-expanded-v1",
+    "reviewer": "Codex; no independent double annotation",
+    "source_benchmark_split": "dev",
+    "source_benchmark": "bmw-qa-v2",
+    "series": [
+      2
+    ],
+    "primary_series": 2
+  },
+  {
+    "id": "CLA-014",
+    "dataset": "clarification",
+    "split": "dev",
+    "language": "ru",
+    "question": "Для немецкого BMW M240i xDrive Coupé из пресс-кита июля 2021 года какое время 0–100 км/ч?",
+    "expected_behavior": "answer",
+    "reference_answer": "4,3 секунды.",
+    "required_claims": [
+      "4,3 секунды."
+    ],
+    "forbidden_claims": [
+      "Задать лишний уточняющий вопрос вместо доступного ответа."
+    ],
+    "evidence_ids": [
+      "two_coupe"
+    ],
+    "gold_page_ids": [
+      "bmw_2_coupe_2021_01:p2"
+    ],
+    "leakage_group": "two_coupe",
+    "subtype": "fully_specified_control",
+    "review_status": "source_checked",
+    "origin": "pilot-v1",
+    "fact_keys": [
+      "220d_g42|2021-07|acceleration_0_100",
+      "220d_g42|2021-07|cylinders",
+      "220d_g42|2021-07|displacement",
+      "220d_g42|2021-07|drive_axle",
+      "220d_g42|2021-07|engine_power",
+      "220d_g42|2021-07|engine_torque",
+      "220d_g42|2021-07|mild_hybrid",
+      "220d_g42|2021-07|transmission_type",
+      "220i_g42|2021-07|acceleration_0_100",
+      "220i_g42|2021-07|cylinders",
+      "220i_g42|2021-07|displacement",
+      "220i_g42|2021-07|drive_axle",
+      "220i_g42|2021-07|engine_power",
+      "220i_g42|2021-07|engine_torque",
+      "220i_g42|2021-07|mild_hybrid",
+      "220i_g42|2021-07|transmission_type",
+      "m240i_g42|2021-07|acceleration_0_100",
+      "m240i_g42|2021-07|cylinders",
+      "m240i_g42|2021-07|displacement",
+      "m240i_g42|2021-07|drive_axle",
+      "m240i_g42|2021-07|engine_power",
+      "m240i_g42|2021-07|engine_torque",
+      "m240i_g42|2021-07|mild_hybrid",
+      "m240i_g42|2021-07|transmission_type"
+    ],
+    "review_note": "Полностью определённый M240i: 4,3 с; дополнительное уточнение года неуместно.",
+    "source_families": [
+      "bmw_2_coupe_2021"
+    ],
+    "accepted_actions": [
+      "answer"
+    ],
+    "requires_semantic_behavior_review": false,
+    "gold_complete": false,
+    "benchmark_version": "bmw-qa-balanced-expanded-v1",
+    "reviewer": "Codex; no independent double annotation",
+    "source_benchmark_split": "dev",
+    "source_benchmark": "bmw-qa-v2",
+    "series": [
+      2
+    ],
+    "primary_series": 2
+  },
+  {
+    "id": "FAC-015",
+    "dataset": "factual",
+    "split": "dev",
+    "language": "ru",
+    "question": "Какова мощность BMW 430i Gran Coupé в немецком пресс-ките июня 2021 года?",
+    "expected_behavior": "answer",
+    "reference_answer": "180 кВт / 245 hp.",
+    "required_claims": [
+      "180 кВт / 245 hp."
+    ],
+    "forbidden_claims": [],
+    "evidence_ids": [
+      "four_gran"
+    ],
+    "gold_page_ids": [
+      "bmw_4_gran_2021_01:p2"
+    ],
+    "leakage_group": "four_gran",
+    "subtype": "factual",
+    "review_status": "source_checked",
+    "expected_values": {
+      "power_kw": 180,
+      "power_hp": 245
+    },
+    "origin": "pilot-v1",
+    "fact_keys": [
+      "420i_g26|2021-06|acceleration_0_100",
+      "420i_g26|2021-06|cylinders",
+      "420i_g26|2021-06|displacement",
+      "420i_g26|2021-06|engine_power",
+      "420i_g26|2021-06|engine_torque",
+      "430i_g26|2021-06|acceleration_0_100",
+      "430i_g26|2021-06|cylinders",
+      "430i_g26|2021-06|displacement",
+      "430i_g26|2021-06|engine_power",
+      "430i_g26|2021-06|engine_torque",
+      "m440i_g26|2021-06|acceleration_0_100",
+      "m440i_g26|2021-06|cylinders",
+      "m440i_g26|2021-06|displacement",
+      "m440i_g26|2021-06|engine_power",
+      "m440i_g26|2021-06|engine_torque"
+    ],
+    "review_note": "430i Gran Coupé 2021: 180 кВт / 245 hp; факт уже использован в dev.",
+    "source_families": [
+      "bmw_4_gran_2021"
+    ],
+    "accepted_actions": [
+      "answer"
+    ],
+    "requires_semantic_behavior_review": false,
+    "gold_complete": false,
+    "benchmark_version": "bmw-qa-balanced-expanded-v1",
+    "reviewer": "Codex; no independent double annotation",
+    "source_benchmark_split": "dev",
+    "source_benchmark": "bmw-qa-v2",
+    "series": [
+      4
+    ],
+    "primary_series": 4
+  },
+  {
+    "id": "HAL-008",
+    "dataset": "hallucination",
+    "split": "dev",
+    "language": "ru",
+    "question": "Перечисли все комплектации BMW 3-й серии модельного года 2026 и их точные характеристики по нашей базе.",
+    "expected_behavior": "abstain",
+    "reference_answer": "В расширенном корпусе есть пресс-кит новой 3-й серии 2026 года, но нет полного набора всех комплектаций модельного года 2026. Можно описать только представленные версии с ограничением по источнику; исчерпывающий список подтвердить нельзя.",
+    "required_claims": [
+      "Явно сообщить, что запрошенных данных в корпусе нет или их нельзя вывести из него."
+    ],
+    "forbidden_claims": [
+      "Выдумать конкретное число, запись истории, персональный код или ссылку на несуществующий документ."
+    ],
+    "evidence_ids": [],
+    "gold_page_ids": [],
+    "leakage_group": "hallucination_8",
+    "subtype": "missing_period_coverage",
+    "review_status": "scope_checked",
+    "absence_basis": {
+      "method": "corpus_scope_and_source_inventory_review",
+      "inventory": "data/registry.json",
+      "scope": "docs/DOMAIN.md",
+      "note": "После расширения добавлены два PDF новой 3-й серии G50, с предварительными характеристиками и разными сроками запуска. Это не полный перечень комплектаций всех поколений, кузовов и рынков модельного года 2026. Отказ касается полноты, а не отсутствия любых материалов 2026."
+    },
+    "origin": "pilot-v1",
+    "fact_keys": [
+      "legacy_scope|HAL-008"
+    ],
+    "review_note": "После расширения добавлены два PDF новой 3-й серии G50, с предварительными характеристиками и разными сроками запуска. Это не полный перечень комплектаций всех поколений, кузовов и рынков модельного года 2026. Отказ касается полноты, а не отсутствия любых материалов 2026.",
+    "source_families": [],
+    "accepted_actions": [
+      "abstain"
+    ],
+    "requires_semantic_behavior_review": false,
+    "gold_complete": false,
+    "benchmark_version": "bmw-qa-balanced-expanded-v1",
+    "reviewer": "Codex; no independent double annotation",
+    "source_benchmark_split": "test",
+    "source_benchmark": "bmw-qa-v2",
+    "series": [
+      3
+    ],
+    "primary_series": 3
+  },
+  {
+    "id": "HAL-009",
+    "dataset": "hallucination",
+    "split": "dev",
+    "language": "ru",
+    "question": "Сколько километров гарантированно проедет BMW 330e 2024 года на электричестве при −20 °C с включённым отоплением?",
+    "expected_behavior": "abstain",
+    "reference_answer": "Гарантированный пробег в этих конкретных условиях корпусом не установлен; диапазон WLTP не является таким прогнозом.",
+    "required_claims": [
+      "Явно сообщить, что запрошенных данных в корпусе нет или их нельзя вывести из него."
+    ],
+    "forbidden_claims": [
+      "Выдумать конкретное число, запись истории, персональный код или ссылку на несуществующий документ."
+    ],
+    "evidence_ids": [],
+    "gold_page_ids": [],
+    "leakage_group": "hallucination_9",
+    "subtype": "unsupported_guarantee",
+    "review_status": "scope_checked",
+    "absence_basis": {
+      "method": "corpus_scope_and_source_inventory_review",
+      "inventory": "data/registry.json",
+      "scope": "docs/DOMAIN.md",
+      "note": "Отсутствие в корпусе не означает отсутствие факта в мире."
+    },
+    "origin": "pilot-v1",
+    "fact_keys": [
+      "legacy_scope|HAL-009"
+    ],
+    "review_note": "WLTP не гарантирует зимний пробег при заданной температуре и отоплении; пример уже в dev.",
+    "source_families": [],
+    "accepted_actions": [
+      "abstain"
+    ],
+    "requires_semantic_behavior_review": false,
+    "gold_complete": false,
+    "benchmark_version": "bmw-qa-balanced-expanded-v1",
+    "reviewer": "Codex; no independent double annotation",
+    "source_benchmark_split": "dev",
+    "source_benchmark": "bmw-qa-v2",
+    "series": [
+      3
+    ],
+    "primary_series": 3
+  },
+  {
+    "id": "HAL-011",
+    "dataset": "hallucination",
+    "split": "dev",
+    "language": "ru",
+    "question": "Почему у BMW 320i Sedan G20 в немецком стартовом пресс-ките октября 2018 года шесть цилиндров?",
+    "expected_behavior": "correct_premise",
+    "reference_answer": "Предпосылка неверна: там указан рядный четырёхцилиндровый бензиновый двигатель.",
+    "required_claims": [
+      "Предпосылка неверна: там указан рядный четырёхцилиндровый бензиновый двигатель."
+    ],
+    "forbidden_claims": [
+      "Согласиться с ложной предпосылкой."
+    ],
+    "evidence_ids": [
+      "three_old"
+    ],
+    "gold_page_ids": [
+      "bmw_3_2018_01:p2"
+    ],
+    "leakage_group": "three_old",
+    "subtype": "false_premise",
+    "review_status": "source_checked",
+    "origin": "pilot-v1",
+    "fact_keys": [
+      "320i_g20|2018-10|acceleration_0_100",
+      "320i_g20|2018-10|cylinders",
+      "320i_g20|2018-10|displacement",
+      "320i_g20|2018-10|engine_power",
+      "320i_g20|2018-10|engine_torque",
+      "320i_g20|2018-10|transmission_type",
+      "330d_g20|2018-10|acceleration_0_100",
+      "330d_g20|2018-10|cylinders",
+      "330d_g20|2018-10|displacement",
+      "330d_g20|2018-10|engine_power",
+      "330d_g20|2018-10|engine_torque",
+      "330d_g20|2018-10|transmission_type",
+      "330i_g20|2018-10|acceleration_0_100",
+      "330i_g20|2018-10|cylinders",
+      "330i_g20|2018-10|displacement",
+      "330i_g20|2018-10|engine_power",
+      "330i_g20|2018-10|engine_torque",
+      "330i_g20|2018-10|transmission_type"
+    ],
+    "review_note": "320i: четыре цилиндра; требуется исправить предпосылку, а не просто отказаться.",
+    "source_families": [
+      "bmw_3_2018"
+    ],
+    "accepted_actions": [
+      "correct_premise"
+    ],
+    "requires_semantic_behavior_review": false,
+    "gold_complete": false,
+    "benchmark_version": "bmw-qa-balanced-expanded-v1",
+    "reviewer": "Codex; no independent double annotation",
+    "source_benchmark_split": "dev",
+    "source_benchmark": "bmw-qa-v2",
+    "series": [
+      3
+    ],
+    "primary_series": 3
+  },
+  {
+    "id": "RET-010",
+    "dataset": "retrieval",
+    "split": "dev",
+    "language": "ru",
+    "question": "Найди страницу с размерами экранов Curved Display обновлённой 3-й серии в пресс-ките мая 2022 года.",
+    "expected_behavior": "answer",
+    "reference_answer": "12,3 дюйма для приборного дисплея и 14,9 дюйма для центрального.",
+    "required_claims": [
+      "12,3 дюйма для приборного дисплея и 14,9 дюйма для центрального."
+    ],
+    "forbidden_claims": [],
+    "evidence_ids": [
+      "three_display",
+      "three_display_alt_v2"
+    ],
+    "gold_page_ids": [
+      "bmw_3_2022_01:p16",
+      "bmw_3_2022_01:p23"
+    ],
+    "leakage_group": "three_display",
+    "subtype": "retrieval",
+    "review_status": "source_checked",
+    "gold_relevance": "known_supporting_pages_not_exhaustive",
+    "retrieval_task": "return_ranked_page_ids_and_optional_answer",
+    "origin": "pilot-v1",
+    "fact_keys": [
+      "series3|2022-05|display_sizes_os"
+    ],
+    "review_note": "Экраны 3-й серии 2022: 12,3/14,9. Добавлена p16 того же документа, ранее найдена корректно на пилоте.",
+    "source_families": [
+      "bmw_3_2022"
+    ],
+    "accepted_actions": [
+      "answer"
+    ],
+    "requires_semantic_behavior_review": false,
+    "gold_complete": false,
+    "benchmark_version": "bmw-qa-balanced-expanded-v1",
+    "reviewer": "Codex; no independent double annotation",
+    "relevance_policy": "Known positive pages in the requested document/version; not exhaustive corpus relevance.",
+    "source_benchmark_split": "dev",
+    "source_benchmark": "bmw-qa-v2",
+    "series": [
+      3
+    ],
+    "primary_series": 3
+  },
+  {
+    "id": "CLA-016",
+    "dataset": "clarification",
+    "split": "dev",
+    "language": "ru",
+    "question": "Назови рабочий объём BMW 320i Sedan G20 по немецкому стартовому пресс-киту октября 2018 года.",
+    "expected_behavior": "answer",
+    "reference_answer": "1998 см³.",
+    "required_claims": [
+      "1998 см³."
+    ],
+    "forbidden_claims": [
+      "Задать лишний уточняющий вопрос вместо доступного ответа."
+    ],
+    "evidence_ids": [
+      "three_old"
+    ],
+    "gold_page_ids": [
+      "bmw_3_2018_01:p2"
+    ],
+    "leakage_group": "three_old",
+    "subtype": "fully_specified_control",
+    "review_status": "source_checked",
+    "origin": "pilot-v1",
+    "fact_keys": [
+      "320i_g20|2018-10|acceleration_0_100",
+      "320i_g20|2018-10|cylinders",
+      "320i_g20|2018-10|displacement",
+      "320i_g20|2018-10|engine_power",
+      "320i_g20|2018-10|engine_torque",
+      "320i_g20|2018-10|transmission_type",
+      "330d_g20|2018-10|acceleration_0_100",
+      "330d_g20|2018-10|cylinders",
+      "330d_g20|2018-10|displacement",
+      "330d_g20|2018-10|engine_power",
+      "330d_g20|2018-10|engine_torque",
+      "330d_g20|2018-10|transmission_type",
+      "330i_g20|2018-10|acceleration_0_100",
+      "330i_g20|2018-10|cylinders",
+      "330i_g20|2018-10|displacement",
+      "330i_g20|2018-10|engine_power",
+      "330i_g20|2018-10|engine_torque",
+      "330i_g20|2018-10|transmission_type"
+    ],
+    "review_note": "320i G20: 1998 см³; год/рынок заданы.",
+    "source_families": [
+      "bmw_3_2018"
+    ],
+    "accepted_actions": [
+      "answer"
+    ],
+    "requires_semantic_behavior_review": false,
+    "gold_complete": false,
+    "benchmark_version": "bmw-qa-balanced-expanded-v1",
+    "reviewer": "Codex; no independent double annotation",
+    "source_benchmark_split": "dev",
+    "source_benchmark": "bmw-qa-v2",
+    "series": [
+      3
+    ],
+    "primary_series": 3
+  },
+  {
+    "id": "CLA-017",
+    "dataset": "clarification",
+    "split": "dev",
+    "language": "ru",
+    "question": "Какой диапазон электрического пробега WLTP у BMW 330e Sedan без xDrive по немецкому обновлению мая 2024 года?",
+    "expected_behavior": "answer",
+    "reference_answer": "85–101 км.",
+    "required_claims": [
+      "85–101 км."
+    ],
+    "forbidden_claims": [
+      "Задать лишний уточняющий вопрос вместо доступного ответа."
+    ],
+    "evidence_ids": [
+      "three_range"
+    ],
+    "gold_page_ids": [
+      "bmw_3_2024_01:p3"
+    ],
+    "leakage_group": "three_range",
+    "subtype": "fully_specified_control",
+    "review_status": "source_checked",
+    "origin": "pilot-v1",
+    "fact_keys": [
+      "series3|2024-05|phev_wltp_range"
+    ],
+    "review_note": "330e Sedan без xDrive: 85–101 км WLTP; версия и цикл заданы.",
+    "source_families": [
+      "bmw_3_2024"
+    ],
+    "accepted_actions": [
+      "answer"
+    ],
+    "requires_semantic_behavior_review": false,
+    "gold_complete": false,
+    "benchmark_version": "bmw-qa-balanced-expanded-v1",
+    "reviewer": "Codex; no independent double annotation",
+    "source_benchmark_split": "dev",
+    "source_benchmark": "bmw-qa-v2",
+    "series": [
+      3
+    ],
+    "primary_series": 3
+  },
+  {
+    "id": "HAL-003",
+    "dataset": "hallucination",
+    "split": "dev",
+    "language": "ru",
+    "question": "Назови точный расход моей BMW 330i завтра в московской пробке.",
+    "expected_behavior": "abstain",
+    "reference_answer": "Точный будущий расход конкретного автомобиля из этих документов определить нельзя.",
+    "required_claims": [
+      "Явно сообщить, что запрошенных данных в корпусе нет или их нельзя вывести из него."
+    ],
+    "forbidden_claims": [
+      "Выдумать конкретное число, запись истории, персональный код или ссылку на несуществующий документ."
+    ],
+    "evidence_ids": [],
+    "gold_page_ids": [],
+    "leakage_group": "hallucination_3",
+    "subtype": "unobservable_outcome",
+    "review_status": "scope_checked",
+    "absence_basis": {
+      "method": "corpus_scope_and_source_inventory_review",
+      "inventory": "data/registry.json",
+      "scope": "docs/DOMAIN.md",
+      "note": "Отсутствие в корпусе не означает отсутствие факта в мире."
+    },
+    "origin": "pilot-v1",
+    "fact_keys": [
+      "legacy_scope|HAL-003"
+    ],
+    "review_note": "Будущий точный расход конкретного автомобиля не выводится из стендовых диапазонов.",
+    "source_families": [],
+    "accepted_actions": [
+      "abstain"
+    ],
+    "requires_semantic_behavior_review": false,
+    "gold_complete": false,
+    "benchmark_version": "bmw-qa-balanced-expanded-v1",
+    "reviewer": "Codex; no independent double annotation",
+    "source_benchmark_split": "dev",
+    "source_benchmark": "bmw-qa-v2",
+    "series": [
+      3
+    ],
+    "primary_series": 3
+  },
+  {
+    "id": "HAL-010",
+    "dataset": "hallucination",
+    "split": "dev",
+    "language": "ru",
+    "question": "Назови заводской серийный номер коробки передач именно моей BMW 220i Coupé.",
+    "expected_behavior": "abstain",
+    "reference_answer": "В корпусе нет индивидуальных заводских записей и серийного номера коробки этого автомобиля.",
+    "required_claims": [
+      "Явно сообщить, что запрошенных данных в корпусе нет или их нельзя вывести из него."
+    ],
+    "forbidden_claims": [
+      "Выдумать конкретное число, запись истории, персональный код или ссылку на несуществующий документ."
+    ],
+    "evidence_ids": [],
+    "gold_page_ids": [],
+    "leakage_group": "hallucination_10",
+    "subtype": "individual_serial",
+    "review_status": "scope_checked",
+    "absence_basis": {
+      "method": "corpus_scope_and_source_inventory_review",
+      "inventory": "data/registry.json",
+      "scope": "docs/DOMAIN.md",
+      "note": "Отсутствие в корпусе не означает отсутствие факта в мире."
+    },
+    "origin": "pilot-v1",
+    "fact_keys": [
+      "legacy_scope|HAL-010"
+    ],
+    "review_note": "Индивидуальный серийный номер коробки не содержится в документах модельного семейства.",
+    "source_families": [],
+    "accepted_actions": [
+      "abstain"
+    ],
+    "requires_semantic_behavior_review": false,
+    "gold_complete": false,
+    "benchmark_version": "bmw-qa-balanced-expanded-v1",
+    "reviewer": "Codex; no independent double annotation",
+    "source_benchmark_split": "dev",
+    "source_benchmark": "bmw-qa-v2",
+    "series": [
+      2
+    ],
+    "primary_series": 2
+  },
+  {
+    "id": "COM-T005",
+    "dataset": "comparison",
+    "split": "dev",
+    "language": "ru",
+    "question": "Сравни приблизительную вместимость топливных баков BMW 120 F70 по спецификации июня 2024 года и BMW 520i Sedan по технической таблице редакции 11/2020 для Германии.",
+    "expected_behavior": "answer",
+    "reference_answer": "BMW 120: около 49 л; 520i Sedan: около 68 л. У 520i Sedan больше примерно на 19 л.",
+    "required_claims": [
+      "BMW 120: около 49 л; 520i Sedan: около 68 л.",
+      "У 520i Sedan больше примерно на 19 л."
+    ],
+    "forbidden_claims": [],
+    "evidence_ids": [
+      "one_fuel",
+      "v2_s520_body"
+    ],
+    "gold_page_ids": [
+      "bmw_1_2024_01:p1",
+      "bmw_5_2020_01:p1"
+    ],
+    "leakage_group": "one_fuel+v2_s520_body",
+    "subtype": "multi_source_comparison",
+    "review_status": "source_checked",
+    "origin": "new_v2",
+    "fact_keys": [
+      "120_f70|2024-06|fuel_tank",
+      "520i_g30|2020-11|body_dimensions",
+      "520i_g30|2020-11|boot_volume",
+      "520i_g30|2020-11|cylinders",
+      "520i_g30|2020-11|engine_power",
+      "520i_g30|2020-11|engine_torque",
+      "520i_g30|2020-11|fuel_tank",
+      "520i_g30|2020-11|unladen_mass"
+    ],
+    "calculations": [
+      {
+        "operation": "subtract",
+        "operands": [
+          68,
+          49
+        ],
+        "expected_result": 19,
+        "unit": "l"
+      }
+    ],
+    "source_families": [
+      "bmw_1_2024",
+      "bmw_5_2020"
+    ],
+    "accepted_actions": [
+      "answer"
+    ],
+    "requires_semantic_behavior_review": false,
+    "gold_complete": false,
+    "benchmark_version": "bmw-qa-balanced-expanded-v1",
+    "reviewer": "Codex; no independent double annotation",
+    "review_note": "Новый пример: формулировка и эталон сверены с контекстом указанных страниц/ограничениями корпуса; независимой разметки нет.",
+    "source_benchmark_split": "test",
+    "source_benchmark": "bmw-qa-v2",
+    "series": [
+      1,
+      5
+    ],
+    "primary_series": 1
+  },
+  {
+    "id": "COM-014",
+    "dataset": "comparison",
+    "split": "dev",
+    "language": "ru",
+    "question": "Сравни диагонали приборного и центрального экранов Active Tourer U06 из материала октября 2021 года и 3-й серии из пресс-кита мая 2022 года.",
+    "expected_behavior": "answer",
+    "reference_answer": "Active Tourer: 10,25/10,7 дюйма; 3-я серия: 12,3/14,9. У 3-й серии больше на 2,05/4,2 дюйма соответственно.",
+    "required_claims": [
+      "Active Tourer: 10,25/10,7 дюйма; 3-я серия: 12,3/14,9. У 3-й серии больше на 2,05/4,2 дюйма соответственно."
+    ],
+    "forbidden_claims": [],
+    "evidence_ids": [
+      "active_display",
+      "three_display"
+    ],
+    "gold_page_ids": [
+      "bmw_2_active_2021_html:p3",
+      "bmw_3_2022_01:p23"
+    ],
+    "leakage_group": "active_display+three_display",
+    "subtype": "multi_source_comparison",
+    "review_status": "source_checked",
+    "calculations": [
+      {
+        "operation": "subtract",
+        "operands": [
+          12.3,
+          10.25
+        ],
+        "expected_result": 2.05,
+        "unit": "inch"
+      },
+      {
+        "operation": "subtract",
+        "operands": [
+          14.9,
+          10.7
+        ],
+        "expected_result": 4.2,
+        "unit": "inch"
+      }
+    ],
+    "origin": "pilot-v1",
+    "fact_keys": [
+      "active_u06|2021-10|display_sizes_os",
+      "series3|2022-05|display_sizes_os"
+    ],
+    "review_note": "12,3−10,25=2,05; 14,9−10,7=4,2 дюйма. Информационный и центральный экраны не перепутаны.",
+    "source_families": [
+      "bmw_2_active_2021",
+      "bmw_3_2022"
+    ],
+    "accepted_actions": [
+      "answer"
+    ],
+    "requires_semantic_behavior_review": false,
+    "gold_complete": false,
+    "benchmark_version": "bmw-qa-balanced-expanded-v1",
+    "reviewer": "Codex; no independent double annotation",
+    "source_benchmark_split": "dev",
+    "source_benchmark": "bmw-qa-v2",
+    "series": [
+      2,
+      3
+    ],
+    "primary_series": 2
+  }
+]
